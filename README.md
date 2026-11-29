@@ -1,4 +1,6 @@
 # Marico x IIT Madras: AI-Powered General Trade Telecalling (candidate submission)
+
+[![Live demo](https://img.shields.io/badge/LIVE%20DEMO-marico--ai--telecaller.onrender.com-0b6e4f?style=for-the-badge)](https://marico-ai-telecaller.onrender.com/)
 Jyoti Ranjan Sethi (MA25M013), IIT Madras. Submission map, as the brief requests:
 
 | Required item | Where |
@@ -12,7 +14,9 @@ Quick start: `pip install -r requirements.txt && python server.py` then open htt
 
 ---
 
-**Live demo:** https://marico-ai-telecaller.onrender.com (voice demo, use Chrome) and https://marico-ai-telecaller.onrender.com/dashboard (business dashboard). Free hosting: the first load after idle can take ~50 seconds. Redeploy your own copy in one click via [Render](https://render.com/deploy?repo=https://github.com/Jyoti11151/marico-ai-telecaller) (`render.yaml`).
+> ## 🔴 LIVE DEMO: **[https://marico-ai-telecaller.onrender.com](https://marico-ai-telecaller.onrender.com/)**
+> Voice agent (open in **Chrome**, allow the microphone) | [Business dashboard](https://marico-ai-telecaller.onrender.com/dashboard)
+> Free hosting: the first load after idle can take about 50 seconds. Redeploy your own copy in one click via [Render](https://render.com/deploy?repo=https://github.com/Jyoti11151/marico-ai-telecaller) (`render.yaml`).
 
 ---
 # Marico AI Telecalling Agent - General Trade (prototype + business case)
