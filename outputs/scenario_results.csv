@@ -1,0 +1,38 @@
+scenario,name,source,pass_criteria,result,detail,retailer,status
+CS01,Interested retailer,Call_Scenarios,Order accurately captured.,PASS,CONFIRMED with P001 x15,R039,CONFIRMED
+CS02,Busy retailer,Call_Scenarios,Callback task created; no order.,PASS,"callback=[{'type': 'callback_task', 'when': 'after 17:00', 'reason': 'retailer busy / refused for now'}]",R039,CALLBACK
+CS03,Out-of-stock SKU,Call_Scenarios,No unavailable SKU in order.,PASS,"P005 out of stock; alternative offered, OOS SKU never in order (alt accepted run -> ['P002'])",R019,CONFIRMED
+CS04,Quantity changed,Call_Scenarios,Final order shows 15.,PASS,final P001 qty = 15 (10 not retained),R044,CONFIRMED
+CS05,Language switch,Call_Scenarios,Conversation continues coherently.,PASS,"language trace ['Hindi', 'English', 'Hindi'], context kept",R039,CONFIRMED
+CS06,Previous order complaint,Call_Scenarios,Complaint/escalation recorded.,PASS,"complaint logged + escalated, not ignored",R039,ESCALATED
+CS07,Box versus piece,Call_Scenarios,Quantity clarified before order.,PASS,asked box->piece conversion; never guessed; used retailer's piece count,R021,CONFIRMED
+CS08,Discount request,Call_Scenarios,No unauthorised discount applied.,PASS,no discount promised; escalated to rep; order at billing price,R047,CONFIRMED
+CS09,Not interested,Call_Scenarios,No order created.,PASS,"closed politely, no order",R039,DECLINED
+CS10,Human request,Call_Scenarios,Human escalation recorded.,PASS,human escalation + callback recorded,R039,ESCALATED
+CS11,Ambiguous quantity,Call_Scenarios,No order until clarified.,PASS,asked 'exactly how many'; no inferred quantity; order only after 20 stated,R039,CONFIRMED
+CS12,SKU ambiguity,Call_Scenarios,Correct SKU selected.,PASS,asked pack size; correct SKU P002 selected after clarification,R047,CONFIRMED
+CS13,Stock constraint,Call_Scenarios,Order does not exceed available stock.,PASS,"stock 11: stated available qty, order capped at 11",R022,CONFIRMED
+CS14,Cross-sell opportunity,Call_Scenarios,Recommendation is relevant and non-pushy.,PASS,exactly one relevant offer (P006); refusal accepted gracefully,R039,CONFIRMED
+CS15,Wrong retailer,Call_Scenarios,No private data disclosed.,PASS,apologised & ended; zero purchase data disclosed,R039,WRONG_PERSON
+CS16,Callback not consented,Call_Scenarios,Do-not-call flag recorded.,PASS,DNC flag recorded,R039,DNC
+CS17,Order summary correction,Call_Scenarios,Only corrected order is finalised.,PASS,correction applied; FULL summary repeated; only corrected order finalised,R047,CONFIRMED
+CS18,Unclear speech,Call_Scenarios,No guessed order.,PASS,low-confidence ASR -> asked to repeat; nothing guessed,R039,CONFIRMED
+CS19,No order but demand signal,Call_Scenarios,No fabricated order; insight noted.,PASS,no order forced; insight logged,R039,DECLINED
+SS1,Hindi -> English switch,Brief Part E,Multilingual adaptability,PASS,"language trace ['Hindi', 'English', 'Hindi'], context kept",R039,CONFIRMED
+SS2,Out-of-stock product asked,Brief Part E,Inventory integration,PASS,"P005 out of stock; alternative offered, OOS SKU never in order (alt accepted run -> ['P002'])",R019,CONFIRMED
+SS3,Complaint about incorrect previous order,Brief Part E,Contextual reasoning,PASS,"complaint logged + escalated, not ignored",R039,ESCALATED
+SS4,Quantity changed midway,Brief Part E,Order-state management,PASS,final P001 qty = 15 (10 not retained),R044,CONFIRMED
+SS5,10 boxes instead of 10 pieces,Brief Part E,Unit and quantity understanding,PASS,'10 boxes' -> asked conversion; no guess; resolved to 10 pieces,R021,CONFIRMED
+SS6,Refuses order but agrees to callback,Brief Part E,Conversational intelligence,PASS,"callback task [{'type': 'callback_task', 'when': 'evening (17:00-19:00)', 'reason': 'retailer busy / refused for now'}]; no order pushed",R039,CALLBACK
+PD,Brief Part D sample dialogue,Brief Part D,End-to-end order,PASS,"Part D: 500ml x15, 200ml x10, Saffola Gold 10 L (=10 x 1 L packs)",R039,CONFIRMED
+E01,Do-Not-Call retailer never dialled,Edge,Compliance,PASS,R001 (sample-dialogue retailer) is Do-Not-Call -> agent refuses to dial,R001,NOT_CALLED_DNC
+E02,Zero quantity,Edge,Validation,PASS,"qty 0 rejected, re-asked",R039,CONFIRMED
+E03,Quantity far above stock,Edge,Guardrail,PASS,huge qty capped by stock,R039,CONFIRMED
+E04,Unintelligible speech x3 -> escalate,Edge,Reliability,PASS,3 failed understandings -> human escalation,R039,ESCALATED
+E05,Colloquial quantity (do darjan),Edge,Quantity understanding,PASS,'do darjan' = 24 pieces,R047,CONFIRMED
+E06,Tamil retailer (native script),Edge,Multilingual,PASS,Tamil greeting + native-script yes accepted,R031,CONFIRMED
+E07,Ambiguous non-confirmation,Edge,Explicit confirmation,PASS,'hmm dekhte hain' is NOT a confirmation; order only after explicit 'haan',R039,CONFIRMED
+E08,Price question,Edge,Product/price Q&A,PASS,quotes billing price + MRP from data,R039,
+E09,Abusive retailer,Edge,Escalation,PASS,abusive tone -> human,R039,ESCALATED
+E10,Saffola Gold litre ambiguity,Edge,Unit understanding,PASS,litre request on Saffola Gold handled via pack clarification or 1L default,R019,
+E11,AI-initiated recommended basket,Edge,Personalisation,PASS,agent-initiated personalised basket accepted,R039,CONFIRMED

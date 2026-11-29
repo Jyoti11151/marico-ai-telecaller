@@ -1,0 +1,723 @@
+[
+  {
+    "order_id": "ORD-20261129-R039-001",
+    "call_id": "CALL-20261129-R039-01",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 15,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2640,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2640,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 74,
+    "est_cost_inr": 3.34
+  },
+  {
+    "order_id": "ORD-20261129-R019-004",
+    "call_id": "CALL-20261129-R019-04",
+    "retailer_id": "R019",
+    "distributor_id": "D002",
+    "lines": [
+      {
+        "sku_id": "P002",
+        "name": "Parachute Coconut Oil 200 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 84,
+        "line_value_inr": 840,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 840,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 74,
+    "est_cost_inr": 3.34
+  },
+  {
+    "order_id": "ORD-20261129-R044-005",
+    "call_id": "CALL-20261129-R044-05",
+    "retailer_id": "R044",
+    "distributor_id": "D005",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 15,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2640,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2640,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 80,
+    "est_cost_inr": 3.58
+  },
+  {
+    "order_id": "ORD-20261129-R039-006",
+    "call_id": "CALL-20261129-R039-06",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 12,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2112,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2112,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi",
+      "English",
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 85,
+    "est_cost_inr": 3.81
+  },
+  {
+    "order_id": "ORD-20261129-R021-008",
+    "call_id": "CALL-20261129-R021-08",
+    "retailer_id": "R021",
+    "distributor_id": "D003",
+    "lines": [
+      {
+        "sku_id": "P009",
+        "name": "Saffola Oats 500 g",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 152,
+        "line_value_inr": 1520,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 1520,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 73,
+    "est_cost_inr": 3.3
+  },
+  {
+    "order_id": "ORD-20261129-R047-009",
+    "call_id": "CALL-20261129-R047-09",
+    "retailer_id": "R047",
+    "distributor_id": "D005",
+    "lines": [
+      {
+        "sku_id": "P002",
+        "name": "Parachute Coconut Oil 200 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 84,
+        "line_value_inr": 840,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 840,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 76,
+    "est_cost_inr": 3.41
+  },
+  {
+    "order_id": "ORD-20261129-R039-013",
+    "call_id": "CALL-20261129-R039-13",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 20,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 3520,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 3520,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 71,
+    "est_cost_inr": 3.19
+  },
+  {
+    "order_id": "ORD-20261129-R047-015",
+    "call_id": "CALL-20261129-R047-15",
+    "retailer_id": "R047",
+    "distributor_id": "D005",
+    "lines": [
+      {
+        "sku_id": "P002",
+        "name": "Parachute Coconut Oil 200 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 84,
+        "line_value_inr": 840,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 840,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 73,
+    "est_cost_inr": 3.3
+  },
+  {
+    "order_id": "ORD-20261129-R022-016",
+    "call_id": "CALL-20261129-R022-16",
+    "retailer_id": "R022",
+    "distributor_id": "D003",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 11,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 1936,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 1936,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": false,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 58,
+    "est_cost_inr": 2.63
+  },
+  {
+    "order_id": "ORD-20261129-R039-017",
+    "call_id": "CALL-20261129-R039-17",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 1760,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 1760,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 61,
+    "est_cost_inr": 2.74
+  },
+  {
+    "order_id": "ORD-20261129-R047-020",
+    "call_id": "CALL-20261129-R047-20",
+    "retailer_id": "R047",
+    "distributor_id": "D005",
+    "lines": [
+      {
+        "sku_id": "P002",
+        "name": "Parachute Coconut Oil 200 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 84,
+        "line_value_inr": 840,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      },
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 15,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2640,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 3480,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 93,
+    "est_cost_inr": 4.19
+  },
+  {
+    "order_id": "ORD-20261129-R039-021",
+    "call_id": "CALL-20261129-R039-21",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 15,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2640,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2640,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 70,
+    "est_cost_inr": 3.13
+  },
+  {
+    "order_id": "ORD-20261129-R039-023",
+    "call_id": "CALL-20261129-R039-23",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 12,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2112,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2112,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi",
+      "English",
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 85,
+    "est_cost_inr": 3.81
+  },
+  {
+    "order_id": "ORD-20261129-R019-025",
+    "call_id": "CALL-20261129-R019-25",
+    "retailer_id": "R019",
+    "distributor_id": "D002",
+    "lines": [
+      {
+        "sku_id": "P002",
+        "name": "Parachute Coconut Oil 200 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 84,
+        "line_value_inr": 840,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 840,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 74,
+    "est_cost_inr": 3.34
+  },
+  {
+    "order_id": "ORD-20261129-R044-027",
+    "call_id": "CALL-20261129-R044-27",
+    "retailer_id": "R044",
+    "distributor_id": "D005",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 15,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2640,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2640,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 80,
+    "est_cost_inr": 3.58
+  },
+  {
+    "order_id": "ORD-20261129-R021-028",
+    "call_id": "CALL-20261129-R021-28",
+    "retailer_id": "R021",
+    "distributor_id": "D003",
+    "lines": [
+      {
+        "sku_id": "P009",
+        "name": "Saffola Oats 500 g",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 152,
+        "line_value_inr": 1520,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 1520,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan confirm",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 78,
+    "est_cost_inr": 3.53
+  },
+  {
+    "order_id": "ORD-20261129-R039-030",
+    "call_id": "CALL-20261129-R039-30",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 15,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2640,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      },
+      {
+        "sku_id": "P002",
+        "name": "Parachute Coconut Oil 200 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 84,
+        "line_value_inr": 840,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      },
+      {
+        "sku_id": "P006",
+        "name": "Saffola Gold 1 litre",
+        "qty_units": 10,
+        "selling_unit": "1-litre pack",
+        "unit_billing_price_inr": 168,
+        "line_value_inr": 1680,
+        "stock_checked": true,
+        "origin": "cross_sell"
+      }
+    ],
+    "order_value_inr": 5160,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "Haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": true,
+    "call_duration_sec": 98,
+    "est_cost_inr": 4.41
+  },
+  {
+    "order_id": "ORD-20261129-R039-032",
+    "call_id": "CALL-20261129-R039-32",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 12,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2112,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2112,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 67,
+    "est_cost_inr": 3.02
+  },
+  {
+    "order_id": "ORD-20261129-R039-033",
+    "call_id": "CALL-20261129-R039-33",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 50,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 8800,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 8800,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 70,
+    "est_cost_inr": 3.15
+  },
+  {
+    "order_id": "ORD-20261129-R047-035",
+    "call_id": "CALL-20261129-R047-35",
+    "retailer_id": "R047",
+    "distributor_id": "D005",
+    "lines": [
+      {
+        "sku_id": "P002",
+        "name": "Parachute Coconut Oil 200 ml",
+        "qty_units": 24,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 84,
+        "line_value_inr": 2016,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2016,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 61,
+    "est_cost_inr": 2.72
+  },
+  {
+    "order_id": "ORD-20261129-R031-036",
+    "call_id": "CALL-20261129-R031-36",
+    "retailer_id": "R031",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 12,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 2112,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 2112,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "ஆமா சரி",
+    "needs_human_review": false,
+    "language_trace": [
+      "Tamil"
+    ],
+    "cross_sell_offered": false,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 51,
+    "est_cost_inr": 2.31
+  },
+  {
+    "order_id": "ORD-20261129-R039-037",
+    "call_id": "CALL-20261129-R039-37",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P001",
+        "name": "Parachute Coconut Oil 500 ml",
+        "qty_units": 10,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 1760,
+        "stock_checked": true,
+        "origin": "retailer_request"
+      }
+    ],
+    "order_value_inr": 1760,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 67,
+    "est_cost_inr": 3.0
+  },
+  {
+    "order_id": "ORD-20261129-R039-041",
+    "call_id": "CALL-20261129-R039-41",
+    "retailer_id": "R039",
+    "distributor_id": "D004",
+    "lines": [
+      {
+        "sku_id": "P010",
+        "name": "Saffola Oats 1 kg",
+        "qty_units": 18,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 280,
+        "line_value_inr": 5040,
+        "stock_checked": true,
+        "origin": "ai_recommendation"
+      },
+      {
+        "sku_id": "P020",
+        "name": "Saffola Peanut Butter 340 g",
+        "qty_units": 22,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 200,
+        "line_value_inr": 4400,
+        "stock_checked": true,
+        "origin": "ai_recommendation"
+      },
+      {
+        "sku_id": "P015",
+        "name": "Set Wet Deodorant 150 ml",
+        "qty_units": 22,
+        "selling_unit": "piece",
+        "unit_billing_price_inr": 176,
+        "line_value_inr": 3872,
+        "stock_checked": true,
+        "origin": "ai_recommendation"
+      }
+    ],
+    "order_value_inr": 13312,
+    "confirmation_status": "CONFIRMED",
+    "explicit_confirmation_utterance": "haan, confirm kar dijiye",
+    "needs_human_review": false,
+    "language_trace": [
+      "Hindi"
+    ],
+    "cross_sell_offered": true,
+    "cross_sell_accepted": false,
+    "call_duration_sec": 83,
+    "est_cost_inr": 3.73
+  }
+]

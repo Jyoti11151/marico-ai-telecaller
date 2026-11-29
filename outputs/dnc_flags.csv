@@ -1,0 +1,3 @@
+call_id,retailer_id,type,reason
+CALL-20261129-R039-19,R039,dnc_flag,
+CALL-20261129-R001-31,R001,call_blocked,Do_Not_Call_Flag=Yes - agent refuses to dial

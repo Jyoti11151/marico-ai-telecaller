@@ -1,0 +1,362 @@
+retailer_id,sku,name,suggested_qty,last,prev,avg_monthly,days_since,due_ratio,stock,value_inr,role
+R002,P005,Parachute Advansed Aloe Vera 200 ml,11,9.0,7.0,9.0,42.0,1.56,38.0,1100,basket
+R002,P015,Set Wet Deodorant 150 ml,6,3.0,7.0,6.0,43.0,1.59,115.0,1056,basket
+R002,P020,Saffola Peanut Butter 340 g,6,3.0,6.0,6.0,37.0,1.37,65.0,1200,basket
+R002,P010,Saffola Oats 1 kg,5,,,,,,,1400,cross_sell:reminder
+R003,P015,Set Wet Deodorant 150 ml,16,14.0,11.0,12.0,25.0,2.08,115.0,2816,basket
+R003,P010,Saffola Oats 1 kg,10,7.0,8.0,10.0,33.0,2.75,43.0,2800,basket
+R003,P001,Parachute Coconut Oil 500 ml,11,6.0,12.0,12.0,22.0,1.83,134.0,1936,basket
+R003,P014,Set Wet Hair Gel 250 g,23,,,,,,,2300,cross_sell:cross-sell
+R004,P003,Parachute Coconut Oil 1 litre,9,8.0,7.0,7.0,22.0,1.69,152.0,2952,basket
+R004,P013,Livon Serum 50 ml,24,18.0,22.0,18.0,38.0,2.92,49.0,2016,basket
+R004,P015,Set Wet Deodorant 150 ml,10,7.0,8.0,10.0,18.0,1.38,115.0,1760,basket
+R004,P014,Set Wet Hair Gel 250 g,2,,,,,,,200,cross_sell:cross-sell
+R005,P003,Parachute Coconut Oil 1 litre,20,17.0,17.0,17.0,15.0,1.15,152.0,6560,basket
+R005,P001,Parachute Coconut Oil 500 ml,20,18.0,11.0,16.0,31.0,2.38,134.0,3520,basket
+R005,P006,Saffola Gold 1 litre,13,19.0,12.0,16.0,21.0,1.62,13.0,2184,basket
+R005,P007,Saffola Gold 5 litre,2,,,,,,,1640,cross_sell:cross-sell
+R006,P001,Parachute Coconut Oil 500 ml,5,3.0,4.0,5.0,41.0,1.64,134.0,880,basket
+R006,P009,Saffola Oats 500 g,8,6.0,9.0,7.0,30.0,1.2,13.0,1216,basket
+R006,P003,Parachute Coconut Oil 1 litre,4,2.0,6.0,5.0,26.0,1.04,152.0,1312,basket
+R006,P006,Saffola Gold 1 litre,1,,,,,,,168,cross_sell:cross-sell
+R007,P020,Saffola Peanut Butter 340 g,5,3.0,3.0,5.0,35.0,1.3,65.0,1000,basket
+R007,P006,Saffola Gold 1 litre,5,5.0,3.0,4.0,36.0,1.33,13.0,840,basket
+R007,P014,Set Wet Hair Gel 250 g,5,4.0,2.0,4.0,37.0,1.37,41.0,500,basket
+R008,P007,Saffola Gold 5 litre,6,4.0,4.0,6.0,16.0,1.45,7.0,4920,basket
+R008,P015,Set Wet Deodorant 150 ml,15,10.0,9.0,16.0,42.0,3.82,115.0,2640,basket
+R008,P017,Nihar Naturals Coconut Oil 200 ml,26,22.0,21.0,18.0,24.0,2.18,26.0,1976,basket
+R008,P020,Saffola Peanut Butter 340 g,9,,,,,,,1800,cross_sell:reminder
+R009,P020,Saffola Peanut Butter 340 g,11,6.0,14.0,11.0,27.0,1.59,65.0,2200,basket
+R009,P007,Saffola Gold 5 litre,7,8.0,7.0,9.0,14.0,0.82,7.0,5740,basket
+R009,P006,Saffola Gold 1 litre,9,7.0,6.0,7.0,29.0,1.71,13.0,1512,basket
+R009,P005,Parachute Advansed Aloe Vera 200 ml,14,,,,,,,1400,cross_sell:reminder
+R010,P003,Parachute Coconut Oil 1 litre,7,5.0,4.0,7.0,39.0,1.62,152.0,2296,basket
+R010,P007,Saffola Gold 5 litre,3,2.0,1.0,3.0,30.0,1.25,7.0,2460,basket
+R010,P019,Saffola Honey 500 g,9,8.0,5.0,7.0,35.0,1.46,49.0,1620,basket
+R010,P009,Saffola Oats 500 g,3,,,,,,,456,cross_sell:cross-sell
+R011,P003,Parachute Coconut Oil 1 litre,34,34.0,27.0,34.0,28.0,5.6,34.0,11152,basket
+R011,P006,Saffola Gold 1 litre,18,14.0,17.0,14.0,26.0,5.2,25.0,3024,basket
+R011,P004,Parachute Advansed Jasmine 200 ml,28,17.0,30.0,27.0,40.0,8.0,100.0,2688,basket
+R012,P007,Saffola Gold 5 litre,11,10.0,5.0,8.0,35.0,1.25,35.0,9020,basket
+R012,P020,Saffola Peanut Butter 340 g,9,6.0,9.0,9.0,43.0,1.54,35.0,1800,basket
+R012,P006,Saffola Gold 1 litre,7,6.0,5.0,6.0,41.0,1.46,25.0,1176,basket
+R012,P011,Saffola Masala Oats 40 g,4,,,,,,,64,cross_sell:cross-sell
+R013,P007,Saffola Gold 5 litre,22,17.0,19.0,18.0,43.0,2.87,35.0,18040,basket
+R013,P014,Set Wet Hair Gel 250 g,16,15.0,7.0,13.0,31.0,2.07,80.0,1600,basket
+R013,P004,Parachute Advansed Jasmine 200 ml,16,12.0,9.0,16.0,19.0,1.27,100.0,1536,basket
+R013,P013,Livon Serum 50 ml,13,,,,,,,1092,cross_sell:cross-sell
+R014,P007,Saffola Gold 5 litre,20,15.0,16.0,18.0,18.0,2.57,35.0,16400,basket
+R014,P010,Saffola Oats 1 kg,27,16.0,29.0,27.0,26.0,3.71,52.0,7560,basket
+R014,P014,Set Wet Hair Gel 250 g,45,42.0,25.0,33.0,10.0,1.43,80.0,4500,basket
+R014,P006,Saffola Gold 1 litre,20,,,,,,,3360,cross_sell:cross-sell
+R015,P007,Saffola Gold 5 litre,5,4.0,4.0,5.0,43.0,1.34,35.0,4100,basket
+R015,P020,Saffola Peanut Butter 340 g,5,6.0,3.0,5.0,32.0,1.0,35.0,1000,basket
+R015,P014,Set Wet Hair Gel 250 g,5,3.0,5.0,6.0,40.0,1.25,80.0,500,basket
+R015,P006,Saffola Gold 1 litre,4,,,,,,,672,cross_sell:cross-sell
+R016,P003,Parachute Coconut Oil 1 litre,8,7.0,5.0,6.0,32.0,1.39,34.0,2624,basket
+R016,P020,Saffola Peanut Butter 340 g,6,4.0,5.0,7.0,42.0,1.83,35.0,1200,basket
+R016,P012,Livon Serum 100 ml,7,4.0,8.0,7.0,27.0,1.17,77.0,1008,basket
+R016,P014,Set Wet Hair Gel 250 g,3,,,,,,,300,cross_sell:cross-sell
+R017,P020,Saffola Peanut Butter 340 g,11,8.0,9.0,10.0,42.0,3.5,35.0,2200,basket
+R017,P018,Nihar Naturals Coconut Oil 500 ml,19,17.0,11.0,14.0,32.0,2.67,44.0,2812,basket
+R017,P010,Saffola Oats 1 kg,7,4.0,7.0,8.0,37.0,3.08,52.0,1960,basket
+R017,P013,Livon Serum 50 ml,12,,,,,,,1008,cross_sell:cross-sell
+R018,P010,Saffola Oats 1 kg,8,6.0,7.0,6.0,43.0,1.95,52.0,2240,basket
+R018,P001,Parachute Coconut Oil 500 ml,6,5.0,4.0,5.0,29.0,1.32,178.0,1056,basket
+R018,P016,Parachute Hair Cream 100 g,7,4.0,7.0,7.0,33.0,1.5,10.0,532,basket
+R018,P006,Saffola Gold 1 litre,2,,,,,,,336,cross_sell:cross-sell
+R019,P003,Parachute Coconut Oil 1 litre,13,8.0,16.0,16.0,13.0,1.08,34.0,4264,basket
+R019,P010,Saffola Oats 1 kg,10,9.0,5.0,8.0,21.0,1.75,52.0,2800,basket
+R019,P006,Saffola Gold 1 litre,15,14.0,9.0,11.0,38.0,3.17,25.0,2520,basket
+R019,P007,Saffola Gold 5 litre,5,,,,,,,4100,cross_sell:cross-sell
+R020,P012,Livon Serum 100 ml,8,7.0,5.0,6.0,42.0,1.35,77.0,1152,basket
+R020,P007,Saffola Gold 5 litre,1,1.0,1.0,1.0,24.0,0.77,35.0,820,basket
+R020,P015,Set Wet Deodorant 150 ml,2,2.0,2.0,2.0,32.0,1.03,21.0,352,basket
+R021,P007,Saffola Gold 5 litre,8,6.0,6.0,7.0,26.0,1.73,15.0,6560,basket
+R021,P006,Saffola Gold 1 litre,14,10.0,13.0,12.0,33.0,2.2,167.0,2352,basket
+R021,P008,Saffola Active 1 litre,13,10.0,8.0,12.0,36.0,2.4,54.0,2028,basket
+R021,P009,Saffola Oats 500 g,12,,,,,,,1824,cross_sell:cross-sell
+R022,P007,Saffola Gold 5 litre,5,4.0,6.0,5.0,31.0,1.0,15.0,4100,basket
+R022,P010,Saffola Oats 1 kg,5,4.0,4.0,5.0,40.0,1.29,43.0,1400,basket
+R022,P020,Saffola Peanut Butter 340 g,5,5.0,4.0,6.0,31.0,1.0,13.0,1000,basket
+R023,P007,Saffola Gold 5 litre,7,5.0,6.0,7.0,38.0,1.52,15.0,5740,basket
+R023,P018,Nihar Naturals Coconut Oil 500 ml,12,10.0,11.0,9.0,30.0,1.2,36.0,1776,basket
+R023,P003,Parachute Coconut Oil 1 litre,5,6.0,4.0,5.0,25.0,1.0,85.0,1640,basket
+R024,P003,Parachute Coconut Oil 1 litre,22,20.0,11.0,18.0,32.0,2.46,85.0,7216,basket
+R024,P020,Saffola Peanut Butter 340 g,13,10.0,14.0,15.0,34.0,2.62,13.0,2600,basket
+R024,P005,Parachute Advansed Aloe Vera 200 ml,21,20.0,9.0,16.0,34.0,2.62,27.0,2100,basket
+R024,P012,Livon Serum 100 ml,11,,,,,,,1584,cross_sell:cross-sell
+R026,P010,Saffola Oats 1 kg,24,21.0,16.0,18.0,34.0,1.89,43.0,6720,basket
+R026,P007,Saffola Gold 5 litre,14,11.0,18.0,14.0,19.0,1.06,15.0,11480,basket
+R026,P020,Saffola Peanut Butter 340 g,13,11.0,9.0,14.0,26.0,1.44,13.0,2600,basket
+R026,P015,Set Wet Deodorant 150 ml,13,,,,,,,2288,cross_sell:reminder
+R027,P003,Parachute Coconut Oil 1 litre,30,28.0,15.0,23.0,26.0,2.36,85.0,9840,basket
+R027,P007,Saffola Gold 5 litre,15,19.0,19.0,33.0,14.0,1.27,15.0,12300,basket
+R027,P014,Set Wet Hair Gel 250 g,49,45.0,32.0,35.0,32.0,2.91,100.0,4900,basket
+R027,P012,Livon Serum 100 ml,23,,,,,,,3312,cross_sell:cross-sell
+R028,P003,Parachute Coconut Oil 1 litre,10,6.0,10.0,10.0,26.0,1.62,85.0,3280,basket
+R028,P015,Set Wet Deodorant 150 ml,13,9.0,9.0,14.0,26.0,1.62,26.0,2288,basket
+R028,P008,Saffola Active 1 litre,10,6.0,10.0,10.0,38.0,2.38,54.0,1560,basket
+R028,P006,Saffola Gold 1 litre,15,,,,,,,2520,cross_sell:reminder
+R029,P003,Parachute Coconut Oil 1 litre,16,15.0,7.0,13.0,35.0,3.18,85.0,5248,basket
+R029,P006,Saffola Gold 1 litre,18,15.0,13.0,15.0,35.0,3.18,167.0,3024,basket
+R029,P010,Saffola Oats 1 kg,10,6.0,10.0,9.0,43.0,3.91,43.0,2800,basket
+R029,P012,Livon Serum 100 ml,2,,,,,,,288,cross_sell:cross-sell
+R030,P006,Saffola Gold 1 litre,22,20.0,13.0,16.0,38.0,3.45,167.0,3696,basket
+R030,P018,Nihar Naturals Coconut Oil 500 ml,14,8.0,14.0,15.0,20.0,1.82,36.0,2072,basket
+R030,P005,Parachute Advansed Aloe Vera 200 ml,20,13.0,21.0,18.0,28.0,2.55,27.0,2000,basket
+R030,P009,Saffola Oats 500 g,16,,,,,,,2432,cross_sell:cross-sell
+R031,P007,Saffola Gold 5 litre,24,14.0,21.0,26.0,14.0,1.56,52.0,19680,basket
+R031,P014,Set Wet Hair Gel 250 g,35,29.0,20.0,32.0,21.0,2.33,46.0,3500,basket
+R031,P020,Saffola Peanut Butter 340 g,14,8.0,15.0,13.0,15.0,1.67,96.0,2800,basket
+R032,P009,Saffola Oats 500 g,39,30.0,33.0,32.0,24.0,2.67,130.0,5928,basket
+R032,P015,Set Wet Deodorant 150 ml,26,24.0,14.0,19.0,22.0,2.44,109.0,4576,basket
+R032,P004,Parachute Advansed Jasmine 200 ml,46,37.0,40.0,35.0,34.0,3.78,177.0,4416,basket
+R032,P010,Saffola Oats 1 kg,12,,,,,,,3360,cross_sell:cross-sell
+R033,P012,Livon Serum 100 ml,29,21.0,23.0,27.0,27.0,6.75,45.0,4176,basket
+R033,P004,Parachute Advansed Jasmine 200 ml,42,38.0,25.0,33.0,11.0,2.75,177.0,4032,basket
+R033,P005,Parachute Advansed Aloe Vera 200 ml,37,34.0,17.0,31.0,7.0,1.75,51.0,3700,basket
+R034,P010,Saffola Oats 1 kg,17,11.0,18.0,14.0,19.0,1.46,129.0,4760,basket
+R034,P001,Parachute Coconut Oil 500 ml,13,11.0,11.0,9.0,40.0,3.08,110.0,2288,basket
+R034,P020,Saffola Peanut Butter 340 g,11,7.0,8.0,12.0,44.0,3.38,96.0,2200,basket
+R035,P007,Saffola Gold 5 litre,19,17.0,10.0,15.0,32.0,1.88,52.0,15580,basket
+R035,P018,Nihar Naturals Coconut Oil 500 ml,18,16.0,15.0,15.0,20.0,1.18,52.0,2664,basket
+R035,P010,Saffola Oats 1 kg,5,5.0,3.0,5.0,19.0,1.12,129.0,1400,basket
+R035,P012,Livon Serum 100 ml,7,,,,,,,1008,cross_sell:reminder
+R036,P007,Saffola Gold 5 litre,34,27.0,28.0,28.0,19.0,1.9,52.0,27880,basket
+R036,P014,Set Wet Hair Gel 250 g,25,17.0,20.0,26.0,21.0,2.1,46.0,2500,basket
+R036,P019,Saffola Honey 500 g,13,11.0,9.0,10.0,29.0,2.9,76.0,2340,basket
+R036,P006,Saffola Gold 1 litre,2,,,,,,,336,cross_sell:cross-sell
+R037,P006,Saffola Gold 1 litre,10,7.0,10.0,9.0,42.0,1.5,144.0,1680,basket
+R037,P019,Saffola Honey 500 g,8,7.0,8.0,7.0,31.0,1.11,76.0,1440,basket
+R037,P002,Parachute Coconut Oil 200 ml,6,4.0,3.0,6.0,43.0,1.54,19.0,504,basket
+R037,P005,Parachute Advansed Aloe Vera 200 ml,7,,,,,,,700,cross_sell:reminder
+R038,P010,Saffola Oats 1 kg,15,13.0,11.0,12.0,23.0,2.09,129.0,4200,basket
+R038,P018,Nihar Naturals Coconut Oil 500 ml,27,18.0,20.0,29.0,19.0,1.73,52.0,3996,basket
+R038,P012,Livon Serum 100 ml,30,16.0,37.0,29.0,17.0,1.55,45.0,4320,basket
+R038,P006,Saffola Gold 1 litre,2,,,,,,,336,cross_sell:cross-sell
+R039,P010,Saffola Oats 1 kg,18,14.0,11.0,17.0,44.0,4.0,129.0,5040,basket
+R039,P020,Saffola Peanut Butter 340 g,22,17.0,17.0,18.0,43.0,3.91,96.0,4400,basket
+R039,P015,Set Wet Deodorant 150 ml,22,17.0,20.0,17.0,33.0,3.0,109.0,3872,basket
+R039,P006,Saffola Gold 1 litre,2,,,,,,,336,cross_sell:cross-sell
+R040,P009,Saffola Oats 500 g,15,10.0,11.0,15.0,35.0,2.33,130.0,2280,basket
+R040,P008,Saffola Active 1 litre,14,20.0,10.0,18.0,39.0,2.6,14.0,2184,basket
+R040,P012,Livon Serum 100 ml,12,8.0,12.0,11.0,24.0,1.6,45.0,1728,basket
+R040,P006,Saffola Gold 1 litre,2,,,,,,,336,cross_sell:cross-sell
+R041,P009,Saffola Oats 500 g,17,11.0,16.0,15.0,26.0,1.62,47.0,2584,basket
+R041,P020,Saffola Peanut Butter 340 g,8,7.0,7.0,6.0,30.0,1.88,124.0,1600,basket
+R041,P018,Nihar Naturals Coconut Oil 500 ml,10,8.0,8.0,7.0,45.0,2.81,99.0,1480,basket
+R042,P001,Parachute Coconut Oil 500 ml,46,40.0,35.0,33.0,21.0,2.33,125.0,8096,basket
+R042,P018,Nihar Naturals Coconut Oil 500 ml,25,17.0,16.0,28.0,44.0,4.89,99.0,3700,basket
+R042,P020,Saffola Peanut Butter 340 g,22,15.0,22.0,20.0,12.0,1.33,124.0,4400,basket
+R043,P020,Saffola Peanut Butter 340 g,32,23.0,29.0,28.0,9.0,1.8,124.0,6400,basket
+R043,P003,Parachute Coconut Oil 1 litre,13,40.0,44.0,33.0,28.0,5.6,13.0,4264,basket
+R043,P019,Saffola Honey 500 g,16,10.0,14.0,17.0,44.0,8.8,124.0,2880,basket
+R044,P009,Saffola Oats 500 g,12,9.0,10.0,9.0,40.0,1.54,47.0,1824,basket
+R044,P001,Parachute Coconut Oil 500 ml,5,4.0,3.0,4.0,35.0,1.35,125.0,880,basket
+R044,P012,Livon Serum 100 ml,3,3.0,2.0,3.0,25.0,0.96,40.0,432,basket
+R045,P009,Saffola Oats 500 g,7,4.0,6.0,7.0,44.0,1.52,47.0,1064,basket
+R045,P012,Livon Serum 100 ml,4,4.0,2.0,4.0,33.0,1.14,40.0,576,basket
+R045,P002,Parachute Coconut Oil 200 ml,4,3.0,4.0,4.0,31.0,1.07,59.0,336,basket
+R045,P001,Parachute Coconut Oil 500 ml,2,,,,,,,352,cross_sell:trade-up
+R046,P003,Parachute Coconut Oil 1 litre,13,13.0,9.0,16.0,42.0,2.47,13.0,4264,basket
+R046,P018,Nihar Naturals Coconut Oil 500 ml,21,16.0,17.0,18.0,45.0,2.65,99.0,3108,basket
+R046,P019,Saffola Honey 500 g,17,13.0,17.0,13.0,30.0,1.76,124.0,3060,basket
+R047,P001,Parachute Coconut Oil 500 ml,21,17.0,19.0,16.0,42.0,2.33,125.0,3696,basket
+R047,P005,Parachute Advansed Aloe Vera 200 ml,14,12.0,12.0,10.0,22.0,1.22,63.0,1400,basket
+R047,P016,Parachute Hair Cream 100 g,12,9.0,7.0,11.0,33.0,1.83,17.0,912,basket
+R047,P017,Nihar Naturals Coconut Oil 200 ml,9,,,,,,,684,cross_sell:reminder
+R048,P018,Nihar Naturals Coconut Oil 500 ml,39,26.0,42.0,32.0,27.0,3.86,99.0,5772,basket
+R048,P009,Saffola Oats 500 g,17,13.0,13.0,15.0,41.0,5.86,47.0,2584,basket
+R048,P002,Parachute Coconut Oil 200 ml,29,19.0,28.0,27.0,35.0,5.0,59.0,2436,basket
+R048,P019,Saffola Honey 500 g,13,,,,,,,2340,cross_sell:reminder
+R049,P003,Parachute Coconut Oil 1 litre,13,10.0,15.0,15.0,22.0,1.29,13.0,4264,basket
+R049,P012,Livon Serum 100 ml,22,18.0,19.0,15.0,31.0,1.82,40.0,3168,basket
+R049,P008,Saffola Active 1 litre,19,16.0,15.0,13.0,30.0,1.76,132.0,2964,basket
+R050,P001,Parachute Coconut Oil 500 ml,10,7.0,7.0,11.0,32.0,2.13,125.0,1760,basket
+R050,P018,Nihar Naturals Coconut Oil 500 ml,11,7.0,11.0,11.0,23.0,1.53,99.0,1628,basket
+R050,P009,Saffola Oats 500 g,14,9.0,14.0,13.0,29.0,1.93,47.0,2128,basket
+R050,P014,Set Wet Hair Gel 250 g,16,,,,,,,1600,cross_sell:reminder
+R051,P010,Saffola Oats 1 kg,9,7.0,7.0,7.0,34.0,1.26,59.0,2520,basket
+R051,P015,Set Wet Deodorant 150 ml,10,7.0,10.0,8.0,42.0,1.56,47.0,1760,basket
+R051,P003,Parachute Coconut Oil 1 litre,8,7.0,5.0,7.0,37.0,1.37,52.0,2624,basket
+R051,P012,Livon Serum 100 ml,2,,,,,,,288,cross_sell:cross-sell
+R052,P006,Saffola Gold 1 litre,9,7.0,7.0,7.0,43.0,1.59,77.0,1512,basket
+R052,P015,Set Wet Deodorant 150 ml,6,4.0,6.0,6.0,40.0,1.48,47.0,1056,basket
+R052,P018,Nihar Naturals Coconut Oil 500 ml,5,2.0,6.0,5.0,35.0,1.3,7.0,740,basket
+R052,P007,Saffola Gold 5 litre,2,,,,,,,1640,cross_sell:cross-sell
+R053,P010,Saffola Oats 1 kg,10,7.0,9.0,8.0,43.0,1.65,59.0,2800,basket
+R053,P003,Parachute Coconut Oil 1 litre,7,5.0,5.0,8.0,37.0,1.42,52.0,2296,basket
+R053,P002,Parachute Coconut Oil 200 ml,10,8.0,6.0,9.0,33.0,1.27,14.0,840,basket
+R053,P007,Saffola Gold 5 litre,2,,,,,,,1640,cross_sell:cross-sell
+R054,P018,Nihar Naturals Coconut Oil 500 ml,6,4.0,4.0,7.0,45.0,1.41,7.0,888,basket
+R054,P020,Saffola Peanut Butter 340 g,5,7.0,4.0,7.0,20.0,0.62,70.0,1000,basket
+R054,P014,Set Wet Hair Gel 250 g,3,2.0,5.0,5.0,27.0,0.84,33.0,300,basket
+R054,P009,Saffola Oats 500 g,3,,,,,,,456,cross_sell:cross-sell
+R055,P003,Parachute Coconut Oil 1 litre,36,29.0,34.0,26.0,41.0,3.73,52.0,11808,basket
+R055,P008,Saffola Active 1 litre,39,30.0,31.0,34.0,44.0,4.0,154.0,6084,basket
+R055,P017,Nihar Naturals Coconut Oil 200 ml,44,38.0,35.0,30.0,29.0,2.64,50.0,3344,basket
+R055,P010,Saffola Oats 1 kg,23,,,,,,,6440,cross_sell:cross-sell
+R056,P007,Saffola Gold 5 litre,4,3.0,3.0,3.0,38.0,1.46,32.0,3280,basket
+R056,P003,Parachute Coconut Oil 1 litre,6,5.0,6.0,5.0,29.0,1.12,52.0,1968,basket
+R056,P018,Nihar Naturals Coconut Oil 500 ml,5,4.0,2.0,5.0,34.0,1.31,7.0,740,basket
+R057,P020,Saffola Peanut Butter 340 g,11,8.0,12.0,9.0,21.0,1.75,70.0,2200,basket
+R057,P015,Set Wet Deodorant 150 ml,16,11.0,17.0,14.0,18.0,1.5,47.0,2816,basket
+R057,P019,Saffola Honey 500 g,10,7.0,8.0,13.0,45.0,3.75,10.0,1800,basket
+R057,P011,Saffola Masala Oats 40 g,16,,,,,,,256,cross_sell:cross-sell
+R058,P007,Saffola Gold 5 litre,15,13.0,12.0,16.0,16.0,1.07,32.0,12300,basket
+R058,P006,Saffola Gold 1 litre,21,18.0,17.0,15.0,30.0,2.0,77.0,3528,basket
+R058,P008,Saffola Active 1 litre,17,16.0,10.0,16.0,17.0,1.13,154.0,2652,basket
+R058,P010,Saffola Oats 1 kg,12,,,,,,,3360,cross_sell:reminder
+R059,P013,Livon Serum 50 ml,11,8.0,9.0,9.0,38.0,1.65,116.0,924,basket
+R059,P016,Parachute Hair Cream 100 g,8,6.0,7.0,6.0,45.0,1.96,30.0,608,basket
+R059,P014,Set Wet Hair Gel 250 g,6,5.0,5.0,5.0,31.0,1.35,33.0,600,basket
+R059,P008,Saffola Active 1 litre,2,,,,,,,312,cross_sell:reminder
+R060,P003,Parachute Coconut Oil 1 litre,20,18.0,14.0,15.0,23.0,1.92,52.0,6560,basket
+R060,P009,Saffola Oats 500 g,14,15.0,8.0,12.0,13.0,1.08,63.0,2128,basket
+R060,P002,Parachute Coconut Oil 200 ml,14,23.0,20.0,18.0,31.0,2.58,14.0,1176,basket
+R060,P012,Livon Serum 100 ml,2,,,,,,,288,cross_sell:cross-sell
+R061,P010,Saffola Oats 1 kg,16,11.0,15.0,14.0,24.0,1.41,18.0,4480,basket
+R061,P019,Saffola Honey 500 g,21,17.0,16.0,18.0,23.0,1.35,144.0,3780,basket
+R061,P015,Set Wet Deodorant 150 ml,15,12.0,12.0,13.0,42.0,2.47,41.0,2640,basket
+R061,P008,Saffola Active 1 litre,7,,,,,,,1092,cross_sell:reminder
+R062,P010,Saffola Oats 1 kg,18,16.0,13.0,16.0,38.0,6.33,18.0,5040,basket
+R062,P018,Nihar Naturals Coconut Oil 500 ml,24,17.0,23.0,21.0,24.0,4.0,43.0,3552,basket
+R062,P015,Set Wet Deodorant 150 ml,13,10.0,9.0,13.0,22.0,3.67,41.0,2288,basket
+R063,P007,Saffola Gold 5 litre,14,12.0,6.0,12.0,43.0,2.39,70.0,11480,basket
+R063,P006,Saffola Gold 1 litre,13,8.0,11.0,14.0,37.0,2.06,19.0,2184,basket
+R063,P018,Nihar Naturals Coconut Oil 500 ml,11,9.0,8.0,10.0,42.0,2.33,43.0,1628,basket
+R063,P011,Saffola Masala Oats 40 g,9,,,,,,,144,cross_sell:cross-sell
+R064,P003,Parachute Coconut Oil 1 litre,13,9.0,8.0,14.0,21.0,1.4,136.0,4264,basket
+R064,P001,Parachute Coconut Oil 500 ml,16,9.0,18.0,16.0,32.0,2.13,26.0,2816,basket
+R064,P018,Nihar Naturals Coconut Oil 500 ml,15,11.0,13.0,13.0,42.0,2.8,43.0,2220,basket
+R064,P006,Saffola Gold 1 litre,16,,,,,,,2688,cross_sell:cross-sell
+R065,P010,Saffola Oats 1 kg,7,4.0,7.0,7.0,24.0,2.18,18.0,1960,basket
+R065,P020,Saffola Peanut Butter 340 g,9,7.0,6.0,9.0,29.0,2.64,17.0,1800,basket
+R065,P001,Parachute Coconut Oil 500 ml,13,10.0,9.0,12.0,30.0,2.73,26.0,2288,basket
+R065,P012,Livon Serum 100 ml,16,,,,,,,2304,cross_sell:cross-sell
+R066,P003,Parachute Coconut Oil 1 litre,15,10.0,15.0,14.0,29.0,1.81,136.0,4920,basket
+R066,P006,Saffola Gold 1 litre,19,14.0,16.0,16.0,30.0,1.88,19.0,3192,basket
+R066,P020,Saffola Peanut Butter 340 g,15,13.0,13.0,13.0,19.0,1.19,17.0,3000,basket
+R066,P007,Saffola Gold 5 litre,2,,,,,,,1640,cross_sell:cross-sell
+R067,P007,Saffola Gold 5 litre,15,11.0,11.0,13.0,18.0,1.38,70.0,12300,basket
+R067,P001,Parachute Coconut Oil 500 ml,14,13.0,7.0,12.0,44.0,3.38,26.0,2464,basket
+R067,P018,Nihar Naturals Coconut Oil 500 ml,20,14.0,18.0,18.0,43.0,3.31,43.0,2960,basket
+R067,P006,Saffola Gold 1 litre,5,,,,,,,840,cross_sell:cross-sell
+R068,P007,Saffola Gold 5 litre,11,9.0,10.0,8.0,43.0,1.72,70.0,9020,basket
+R068,P006,Saffola Gold 1 litre,12,10.0,9.0,9.0,38.0,1.52,19.0,2016,basket
+R068,P012,Livon Serum 100 ml,9,7.0,5.0,9.0,45.0,1.8,44.0,1296,basket
+R068,P015,Set Wet Deodorant 150 ml,2,,,,,,,352,cross_sell:cross-sell
+R069,P007,Saffola Gold 5 litre,18,15.0,13.0,14.0,18.0,4.5,70.0,14760,basket
+R069,P003,Parachute Coconut Oil 1 litre,20,14.0,14.0,20.0,10.0,2.5,136.0,6560,basket
+R069,P019,Saffola Honey 500 g,24,21.0,15.0,19.0,9.0,2.25,144.0,4320,basket
+R070,P003,Parachute Coconut Oil 1 litre,5,4.0,5.0,7.0,28.0,0.93,136.0,1640,basket
+R070,P001,Parachute Coconut Oil 500 ml,5,7.0,6.0,6.0,24.0,0.8,26.0,880,basket
+R070,P006,Saffola Gold 1 litre,5,6.0,6.0,7.0,19.0,0.63,19.0,840,basket
+R070,P007,Saffola Gold 5 litre,2,,,,,,,1640,cross_sell:cross-sell
+R071,P019,Saffola Honey 500 g,3,2.0,3.0,3.0,44.0,1.69,26.0,540,basket
+R071,P002,Parachute Coconut Oil 200 ml,5,3.0,5.0,4.0,41.0,1.58,136.0,420,basket
+R071,P010,Saffola Oats 1 kg,5,7.0,4.0,6.0,19.0,0.73,37.0,1400,basket
+R071,P001,Parachute Coconut Oil 500 ml,2,,,,,,,352,cross_sell:trade-up
+R072,P009,Saffola Oats 500 g,9,6.0,9.0,8.0,44.0,1.69,25.0,1368,basket
+R072,P019,Saffola Honey 500 g,8,6.0,6.0,7.0,32.0,1.23,26.0,1440,basket
+R072,P007,Saffola Gold 5 litre,6,7.0,8.0,9.0,17.0,0.65,126.0,4920,basket
+R072,P006,Saffola Gold 1 litre,2,,,,,,,336,cross_sell:cross-sell
+R073,P020,Saffola Peanut Butter 340 g,8,5.0,6.0,8.0,30.0,1.25,13.0,1600,basket
+R073,P019,Saffola Honey 500 g,6,4.0,6.0,5.0,33.0,1.38,26.0,1080,basket
+R073,P003,Parachute Coconut Oil 1 litre,2,1.0,1.0,2.0,44.0,1.83,52.0,656,basket
+R073,P004,Parachute Advansed Jasmine 200 ml,9,,,,,,,864,cross_sell:reminder
+R074,P003,Parachute Coconut Oil 1 litre,37,32.0,26.0,29.0,39.0,5.57,52.0,12136,basket
+R074,P010,Saffola Oats 1 kg,36,23.0,33.0,35.0,42.0,6.0,37.0,10080,basket
+R074,P018,Nihar Naturals Coconut Oil 500 ml,29,23.0,21.0,25.0,41.0,5.86,37.0,4292,basket
+R075,P003,Parachute Coconut Oil 1 litre,14,9.0,15.0,13.0,31.0,2.21,52.0,4592,basket
+R075,P002,Parachute Coconut Oil 200 ml,23,19.0,18.0,18.0,44.0,3.14,136.0,1932,basket
+R075,P020,Saffola Peanut Butter 340 g,9,8.0,5.0,7.0,22.0,1.57,13.0,1800,basket
+R075,P001,Parachute Coconut Oil 500 ml,9,,,,,,,1584,cross_sell:trade-up
+R076,P007,Saffola Gold 5 litre,5,4.0,5.0,4.0,43.0,1.3,126.0,4100,basket
+R076,P017,Nihar Naturals Coconut Oil 200 ml,7,6.0,6.0,6.0,40.0,1.21,103.0,532,basket
+R076,P020,Saffola Peanut Butter 340 g,5,6.0,8.0,7.0,27.0,0.82,13.0,1000,basket
+R077,P020,Saffola Peanut Butter 340 g,4,3.0,4.0,5.0,37.0,1.16,13.0,800,basket
+R077,P015,Set Wet Deodorant 150 ml,4,5.0,5.0,5.0,37.0,1.16,4.0,704,basket
+R077,P006,Saffola Gold 1 litre,1,1.0,1.0,1.0,28.0,0.88,13.0,168,basket
+R078,P007,Saffola Gold 5 litre,6,4.0,5.0,5.0,32.0,2.46,126.0,4920,basket
+R078,P010,Saffola Oats 1 kg,10,6.0,10.0,10.0,41.0,3.15,37.0,2800,basket
+R078,P008,Saffola Active 1 litre,10,7.0,9.0,9.0,42.0,3.23,38.0,1560,basket
+R078,P005,Parachute Advansed Aloe Vera 200 ml,10,,,,,,,1000,cross_sell:reminder
+R079,P007,Saffola Gold 5 litre,8,5.0,5.0,9.0,41.0,1.58,126.0,6560,basket
+R079,P008,Saffola Active 1 litre,6,5.0,4.0,5.0,33.0,1.27,38.0,936,basket
+R079,P015,Set Wet Deodorant 150 ml,4,6.0,7.0,6.0,37.0,1.42,4.0,704,basket
+R080,P010,Saffola Oats 1 kg,19,12.0,21.0,17.0,16.0,3.2,37.0,5320,basket
+R080,P008,Saffola Active 1 litre,26,15.0,24.0,28.0,22.0,4.4,38.0,4056,basket
+R080,P004,Parachute Advansed Jasmine 200 ml,31,24.0,17.0,30.0,43.0,8.6,38.0,2976,basket
+R080,P012,Livon Serum 100 ml,19,,,,,,,2736,cross_sell:reminder
+R081,P012,Livon Serum 100 ml,15,9.0,14.0,16.0,24.0,1.41,27.0,2160,basket
+R081,P001,Parachute Coconut Oil 500 ml,13,11.0,6.0,12.0,33.0,1.94,56.0,2288,basket
+R081,P013,Livon Serum 50 ml,17,14.0,14.0,14.0,28.0,1.65,17.0,1428,basket
+R083,P003,Parachute Coconut Oil 1 litre,14,8.0,15.0,15.0,21.0,1.75,164.0,4592,basket
+R083,P014,Set Wet Hair Gel 250 g,22,18.0,19.0,15.0,43.0,3.58,161.0,2200,basket
+R083,P010,Saffola Oats 1 kg,10,7.0,8.0,9.0,16.0,1.33,15.0,2800,basket
+R083,P012,Livon Serum 100 ml,11,,,,,,,1584,cross_sell:reminder
+R084,P007,Saffola Gold 5 litre,8,7.0,6.0,6.0,33.0,2.2,28.0,6560,basket
+R084,P001,Parachute Coconut Oil 500 ml,16,13.0,15.0,12.0,34.0,2.27,56.0,2816,basket
+R084,P008,Saffola Active 1 litre,16,9.0,18.0,15.0,30.0,2.0,66.0,2496,basket
+R084,P012,Livon Serum 100 ml,5,,,,,,,720,cross_sell:cross-sell
+R085,P001,Parachute Coconut Oil 500 ml,6,7.0,3.0,6.0,30.0,1.03,56.0,1056,basket
+R085,P009,Saffola Oats 500 g,3,2.0,3.0,4.0,33.0,1.14,4.0,456,basket
+R085,P014,Set Wet Hair Gel 250 g,6,8.0,8.0,7.0,24.0,0.83,161.0,600,basket
+R085,P011,Saffola Masala Oats 40 g,4,,,,,,,64,cross_sell:cross-sell
+R086,P007,Saffola Gold 5 litre,3,3.0,1.0,3.0,35.0,1.09,28.0,2460,basket
+R086,P009,Saffola Oats 500 g,4,7.0,5.0,7.0,44.0,1.38,4.0,608,basket
+R086,P010,Saffola Oats 1 kg,5,6.0,7.0,7.0,22.0,0.69,15.0,1400,basket
+R086,P011,Saffola Masala Oats 40 g,2,,,,,,,32,cross_sell:cross-sell
+R087,P003,Parachute Coconut Oil 1 litre,20,15.0,17.0,18.0,33.0,1.94,164.0,6560,basket
+R087,P001,Parachute Coconut Oil 500 ml,12,10.0,6.0,10.0,38.0,2.24,56.0,2112,basket
+R087,P004,Parachute Advansed Jasmine 200 ml,20,15.0,16.0,17.0,38.0,2.24,84.0,1920,basket
+R088,P010,Saffola Oats 1 kg,9,5.0,9.0,9.0,42.0,1.68,15.0,2520,basket
+R088,P020,Saffola Peanut Butter 340 g,9,7.0,8.0,8.0,32.0,1.28,40.0,1800,basket
+R088,P015,Set Wet Deodorant 150 ml,5,4.0,5.0,6.0,26.0,1.04,29.0,880,basket
+R089,P007,Saffola Gold 5 litre,11,13.0,16.0,14.0,13.0,0.72,28.0,9020,basket
+R089,P020,Saffola Peanut Butter 340 g,10,7.0,7.0,10.0,26.0,1.44,40.0,2000,basket
+R089,P001,Parachute Coconut Oil 500 ml,10,8.0,5.0,9.0,27.0,1.5,56.0,1760,basket
+R089,P019,Saffola Honey 500 g,6,,,,,,,1080,cross_sell:reminder
+R090,P007,Saffola Gold 5 litre,6,5.0,5.0,5.0,26.0,1.18,28.0,4920,basket
+R090,P010,Saffola Oats 1 kg,7,6.0,4.0,6.0,33.0,1.5,15.0,1960,basket
+R090,P020,Saffola Peanut Butter 340 g,4,2.0,4.0,4.0,26.0,1.18,40.0,800,basket
+R090,P018,Nihar Naturals Coconut Oil 500 ml,3,,,,,,,444,cross_sell:reminder
+R091,P001,Parachute Coconut Oil 500 ml,10,20.0,13.0,18.0,34.0,2.62,10.0,1760,basket
+R091,P003,Parachute Coconut Oil 1 litre,9,17.0,19.0,18.0,14.0,1.08,9.0,2952,basket
+R091,P005,Parachute Advansed Aloe Vera 200 ml,17,13.0,17.0,13.0,16.0,1.23,24.0,1700,basket
+R091,P014,Set Wet Hair Gel 250 g,11,,,,,,,1100,cross_sell:cross-sell
+R092,P010,Saffola Oats 1 kg,8,8.0,10.0,8.0,33.0,2.75,8.0,2240,basket
+R092,P020,Saffola Peanut Butter 340 g,11,6.0,13.0,11.0,22.0,1.83,53.0,2200,basket
+R092,P019,Saffola Honey 500 g,8,5.0,5.0,10.0,18.0,1.5,34.0,1440,basket
+R092,P012,Livon Serum 100 ml,5,,,,,,,720,cross_sell:cross-sell
+R093,P003,Parachute Coconut Oil 1 litre,9,19.0,15.0,18.0,33.0,1.94,9.0,2952,basket
+R093,P020,Saffola Peanut Butter 340 g,14,10.0,8.0,14.0,30.0,1.76,53.0,2800,basket
+R093,P012,Livon Serum 100 ml,17,10.0,19.0,16.0,45.0,2.65,47.0,2448,basket
+R094,P007,Saffola Gold 5 litre,17,11.0,16.0,16.0,26.0,1.44,46.0,13940,basket
+R094,P020,Saffola Peanut Butter 340 g,21,19.0,14.0,15.0,44.0,2.44,53.0,4200,basket
+R094,P012,Livon Serum 100 ml,15,12.0,10.0,12.0,38.0,2.11,47.0,2160,basket
+R095,P020,Saffola Peanut Butter 340 g,20,17.0,18.0,14.0,43.0,2.53,53.0,4000,basket
+R095,P012,Livon Serum 100 ml,15,12.0,12.0,11.0,28.0,1.65,47.0,2160,basket
+R095,P003,Parachute Coconut Oil 1 litre,6,5.0,4.0,6.0,32.0,1.88,9.0,1968,basket
+R095,P019,Saffola Honey 500 g,8,,,,,,,1440,cross_sell:reminder
+R096,P006,Saffola Gold 1 litre,13,10.0,10.0,11.0,35.0,2.69,87.0,2184,basket
+R096,P019,Saffola Honey 500 g,16,14.0,11.0,12.0,16.0,1.23,34.0,2880,basket
+R096,P010,Saffola Oats 1 kg,8,10.0,10.0,9.0,18.0,1.38,8.0,2240,basket
+R096,P015,Set Wet Deodorant 150 ml,4,,,,,,,704,cross_sell:cross-sell
+R097,P007,Saffola Gold 5 litre,9,7.0,5.0,8.0,22.0,1.83,46.0,7380,basket
+R097,P009,Saffola Oats 500 g,20,16.0,18.0,15.0,45.0,3.75,57.0,3040,basket
+R097,P003,Parachute Coconut Oil 1 litre,9,13.0,16.0,18.0,37.0,3.08,9.0,2952,basket
+R097,P012,Livon Serum 100 ml,13,,,,,,,1872,cross_sell:cross-sell
+R098,P019,Saffola Honey 500 g,11,9.0,8.0,8.0,36.0,2.4,34.0,1980,basket
+R098,P009,Saffola Oats 500 g,10,6.0,10.0,9.0,39.0,2.6,57.0,1520,basket
+R098,P017,Nihar Naturals Coconut Oil 200 ml,12,10.0,9.0,9.0,30.0,2.0,180.0,912,basket
+R098,P013,Livon Serum 50 ml,6,,,,,,,504,cross_sell:cross-sell
+R099,P001,Parachute Coconut Oil 500 ml,5,4.0,5.0,4.0,40.0,1.43,10.0,880,basket
+R099,P018,Nihar Naturals Coconut Oil 500 ml,5,3.0,7.0,6.0,36.0,1.29,5.0,740,basket
+R099,P006,Saffola Gold 1 litre,3,2.0,3.0,3.0,30.0,1.07,87.0,504,basket
+R099,P011,Saffola Masala Oats 40 g,2,,,,,,,32,cross_sell:cross-sell
+R100,P007,Saffola Gold 5 litre,15,8.0,17.0,15.0,44.0,4.0,46.0,12300,basket
+R100,P020,Saffola Peanut Butter 340 g,14,11.0,13.0,11.0,27.0,2.45,53.0,2800,basket
+R100,P019,Saffola Honey 500 g,10,8.0,7.0,9.0,28.0,2.55,34.0,1800,basket

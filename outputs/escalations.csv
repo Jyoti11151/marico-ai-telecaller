@@ -1,0 +1,7 @@
+call_id,retailer_id,kind,reason
+CALL-20261129-R039-07,R039,complaint,"Complaint about previous order: Pichhla order galat aaya tha, quantity kam thi"
+CALL-20261129-R047-09,R047,commercial,Retailer requested discount/scheme (unauthorised for AI)
+CALL-20261129-R039-11,R039,human_request,Retailer asked for a sales representative
+CALL-20261129-R039-26,R039,complaint,"Complaint about previous order: Pichhla order galat aaya tha, quantity kam thi"
+CALL-20261129-R039-34,R039,understanding,Repeated failure to understand retailer (ASR/NLU)
+CALL-20261129-R039-39,R039,sentiment,abusive/angry retailer

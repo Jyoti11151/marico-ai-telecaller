@@ -1,0 +1,101 @@
+rank,retailer_id,name,eligible,reason,score,window,language,distributor,segment,lines,expected_order_value_inr,propensity
+1,R036,National Stores,True,due,35992,12:00-14:00,Malayalam,D004,High,3.0,32720.0,1.0
+2,R014,Kumar Stores,True,due,31306,12:00-14:00,Telugu,D002,High,3.0,28460.0,1.0
+3,R027,Gupta Stores,True,due,29744,10:00-12:00,Hindi,D003,High,3.0,27040.0,1.0
+4,R074,Ganesh Provision Store,True,due,29159,17:00-19:00,Telugu,D008,High,3.0,26508.0,1.0
+5,R031,Mohammed Kirana Store,True,due,28578,12:00-14:00,Tamil,D004,High,3.0,25980.0,1.0
+6,R069,City Kirana Store,True,due,28204,10:00-12:00,Marathi,D007,High,3.0,25640.0,1.0
+7,R055,Mahalaxmi Mart,True,due,23360,17:00-19:00,Kannada,D006,High,3.0,21236.0,1.0
+8,R013,Anand Daily Needs,True,due,21176,15:00-17:00,Telugu,D002,Medium,3.0,21176.0,1.0
+9,R026,Mohammed General Store,True,due,20800,15:00-17:00,Gujarati,D003,Medium,3.0,20800.0,1.0
+10,R094,Mohammed Provision Store,True,due,20300,17:00-19:00,Telugu,D010,Medium,3.0,20300.0,1.0
+11,R035,Om Traders,True,due,19644,17:00-19:00,Kannada,D004,Medium,3.0,19644.0,1.0
+12,R011,Ganesh Traders,True,due,18550,17:00-19:00,Tamil,D002,High,3.0,16864.0,1.0
+13,R058,Friends Kirana Store,True,due,18480,15:00-17:00,Odia,D006,Medium,3.0,18480.0,1.0
+14,R042,Balaji Provisions,True,due,17816,17:00-19:00,Hindi,D005,High,3.0,16196.0,1.0
+15,R067,Anand Stores,True,due,17724,15:00-17:00,Hindi,D007,Medium,3.0,17724.0,1.0
+16,R100,Sri Lakshmi Stores,True,due,16900,17:00-19:00,Assamese,D010,Medium,3.0,16900.0,1.0
+17,R032,New Bharat Traders,True,due,16412,17:00-19:00,Tamil,D004,High,3.0,14920.0,1.0
+18,R063,Mahalaxmi Mart,True,due,15292,17:00-19:00,Hindi,D007,Medium,3.0,15292.0,1.0
+19,R043,Sai Kirana Store,True,due,14898,12:00-14:00,Hindi,D005,High,3.0,13544.0,1.0
+20,R038,Friends Kirana Store,True,due,13768,12:00-14:00,Odia,D004,High,3.0,12516.0,1.0
+21,R080,Krishna Provision Store,True,due,13587,15:00-17:00,Assamese,D008,High,3.0,12352.0,1.0
+22,R097,Sharma Kirana Store,True,due,13372,17:00-19:00,Bengali,D010,Medium,3.0,13372.0,1.0
+23,R039,Anand Stores,True,due,13312,12:00-14:00,Hindi,D004,Medium,3.0,13312.0,1.0
+24,R033,Modern General Store,True,due,13099,12:00-14:00,Telugu,D004,High,3.0,11908.0,1.0
+25,R089,Sai Kirana Store,True,due,12780,17:00-19:00,Marathi,D009,Medium,3.0,12780.0,1.0
+26,R005,Mahalaxmi Daily Needs,True,due,12264,17:00-19:00,Gujarati,D001,Medium,3.0,12264.0,1.0
+27,R062,Ganesh Provision Store,True,due,11968,17:00-19:00,Hindi,D007,High,3.0,10880.0,1.0
+28,R024,Balaji Mart,True,due,11916,12:00-14:00,Hindi,D003,Medium,3.0,11916.0,1.0
+29,R084,A1 Kirana Store,True,due,11872,17:00-19:00,Hindi,D009,Medium,3.0,11872.0,1.0
+30,R048,Kumar Traders,True,due,11871,12:00-14:00,Marathi,D005,High,3.0,10792.0,1.0
+31,R066,Mahalaxmi Provision Store,True,due,11112,12:00-14:00,Gujarati,D007,Medium,3.0,11112.0,1.0
+32,R068,Sharma Kirana Store,True,due,11099,12:00-14:00,Marathi,D007,Low,3.0,12332.0,1.0
+33,R029,A1 Mart,True,due,11072,17:00-19:00,Marathi,D003,Medium,3.0,11072.0,1.0
+34,R021,Friends General Store,True,due,10940,10:00-12:00,Hindi,D003,Medium,3.0,10940.0,1.0
+35,R061,Krishna Daily Needs,True,due,10900,12:00-14:00,Hindi,D007,Medium,3.0,10900.0,1.0
+36,R012,Gupta Stores,True,due,10796,17:00-19:00,Tamil,D002,Low,3.0,11996.0,1.0
+37,R087,Mahalaxmi Kirana Store,True,due,10592,15:00-17:00,Hindi,D009,Medium,3.0,10592.0,1.0
+38,R046,Balaji Stores,True,due,10432,17:00-19:00,Gujarati,D005,Medium,3.0,10432.0,1.0
+39,R049,Sri Lakshmi Kirana Store,True,due,10396,12:00-14:00,Marathi,D005,Medium,3.0,10396.0,1.0
+40,R060,Patel Daily Needs,True,due,9864,17:00-19:00,Assamese,D006,Medium,3.0,9864.0,1.0
+41,R083,Patel General Store,True,due,9592,17:00-19:00,Hindi,D009,Medium,3.0,9592.0,1.0
+42,R019,Om General Store,True,due,9584,17:00-19:00,Hindi,D002,Medium,3.0,9584.0,1.0
+43,R008,Patel General Store,True,due,9536,17:00-19:00,Marathi,D001,Medium,3.0,9536.0,1.0
+44,R009,Om Daily Needs,True,due,9452,17:00-19:00,Marathi,D001,Medium,3.0,9452.0,1.0
+45,R064,Mahalaxmi Agency,True,due,9300,10:00-12:00,Hindi,D007,Medium,3.0,9300.0,1.0
+46,R078,A1 General Store,True,due,9280,10:00-12:00,Odia,D008,Medium,3.0,9280.0,1.0
+47,R034,Mahalaxmi Mart,True,due,9248,12:00-14:00,Telugu,D004,Medium,3.0,9248.0,1.0
+48,R075,Krishna General Store,True,due,8324,15:00-17:00,Kannada,D008,Medium,3.0,8324.0,1.0
+49,R023,Patel Agency,True,due,8240,12:00-14:00,Hindi,D003,Low,3.0,9156.0,1.0
+50,R093,Om Provisions,True,due,8200,15:00-17:00,Telugu,D010,Medium,3.0,8200.0,1.0
+51,R095,Balaji Traders,True,due,8128,12:00-14:00,Kannada,D010,Medium,3.0,8128.0,1.0
+52,R030,Krishna Super Store,True,due,7768,17:00-19:00,Tamil,D003,Medium,3.0,7768.0,1.0
+53,R003,Friends Provisions,True,due,7552,15:00-17:00,Hindi,D001,Medium,3.0,7552.0,1.0
+54,R079,Om Provision Store,True,due,7380,15:00-17:00,Hindi,D008,Low,3.0,8200.0,1.0
+55,R096,Krishna Super Store,True,due,7304,17:00-19:00,Malayalam,D010,Medium,3.0,7304.0,1.0
+56,R028,A1 Stores,True,due,7128,15:00-17:00,Marathi,D003,Medium,3.0,7128.0,1.0
+57,R017,Ganesh Mart,True,due,6972,15:00-17:00,Bengali,D002,Medium,3.0,6972.0,1.0
+58,R072,Friends Super Store,True,due,6955,17:00-19:00,Tamil,D008,Low,3.0,7728.0,1.0
+59,R090,Sri Lakshmi Mart,True,due,6912,17:00-19:00,Tamil,D009,Low,3.0,7680.0,1.0
+60,R057,Royal General Store,True,due,6816,12:00-14:00,Bengali,D006,Medium,3.0,6816.0,1.0
+61,R004,Anand Traders,True,due,6728,15:00-17:00,Hindi,D001,Medium,3.0,6728.0,1.0
+62,R091,Friends Traders,True,due,6412,10:00-12:00,Tamil,D010,Medium,3.0,6412.0,1.0
+63,R051,Sai Agency,True,due,6214,17:00-19:00,Tamil,D006,Low,3.0,6904.0,1.0
+64,R040,Anand Provisions,True,due,6192,17:00-19:00,Assamese,D004,Medium,3.0,6192.0,1.0
+65,R065,Balaji Daily Needs,True,due,6048,15:00-17:00,Gujarati,D007,Medium,3.0,6048.0,1.0
+66,R047,Royal General Store,True,due,6008,15:00-17:00,Hindi,D005,Medium,3.0,6008.0,1.0
+67,R092,Anand Traders,True,due,5880,17:00-19:00,Tamil,D010,Medium,3.0,5880.0,1.0
+68,R081,Om Daily Needs,True,due,5876,12:00-14:00,Hindi,D009,Medium,3.0,5876.0,1.0
+69,R022,National Stores,True,due,5850,12:00-14:00,Hindi,D003,Rural / Semi-urban,3.0,6500.0,1.0
+70,R010,Patel Provisions,True,due,5738,15:00-17:00,Tamil,D001,Low,3.0,6376.0,1.0
+71,R041,Ganesh Provision Store,True,due,5664,12:00-14:00,Hindi,D005,Medium,3.0,5664.0,1.0
+72,R050,Gupta Traders,True,due,5516,17:00-19:00,Tamil,D005,Medium,3.0,5516.0,1.0
+73,R056,Ganesh Agency,True,due,5389,10:00-12:00,Malayalam,D006,Low,3.0,5988.0,1.0
+74,R053,City Traders,True,due,5342,17:00-19:00,Telugu,D006,Low,3.0,5936.0,1.0
+75,R076,Anand Mart,True,due,5069,10:00-12:00,Malayalam,D008,Rural / Semi-urban,3.0,5632.0,1.0
+76,R015,Ganesh Daily Needs,True,due,5040,10:00-12:00,Kannada,D002,Rural / Semi-urban,3.0,5600.0,1.0
+77,R088,National Provisions,True,due,4680,17:00-19:00,Marathi,D009,Low,3.0,5200.0,1.0
+78,R098,Anand Daily Needs,True,due,4412,10:00-12:00,Odia,D010,Medium,3.0,4412.0,1.0
+79,R016,Sri Lakshmi Provision Store,True,due,4349,17:00-19:00,Malayalam,D002,Low,3.0,4832.0,1.0
+80,R086,Sri Lakshmi Provisions,True,due,4021,12:00-14:00,Gujarati,D009,Rural / Semi-urban,3.0,4468.0,1.0
+81,R018,Sri Lakshmi Agency,True,due,3445,12:00-14:00,Odia,D002,Low,3.0,3828.0,1.0
+82,R037,Gupta General Store,True,due,3262,17:00-19:00,Bengali,D004,Low,3.0,3624.0,1.0
+83,R006,Balaji Traders,True,due,3067,17:00-19:00,Gujarati,D001,Low,3.0,3408.0,1.0
+84,R002,Modern Kirana Store,True,due,3020,17:00-19:00,Hindi,D001,Low,3.0,3356.0,1.0
+85,R073,City Traders,True,due,3002,12:00-14:00,Telugu,D008,Low,3.0,3336.0,1.0
+86,R052,New Bharat Mart,True,due,2977,12:00-14:00,Tamil,D006,Rural / Semi-urban,3.0,3308.0,1.0
+87,R044,National Provisions,True,due,2822,12:00-14:00,Hindi,D005,Low,3.0,3136.0,1.0
+88,R070,Om Provisions,True,due,2379,15:00-17:00,Tamil,D007,Rural / Semi-urban,3.0,3360.0,0.79
+89,R071,A1 Super Store,True,due,2124,12:00-14:00,Tamil,D008,Low,3.0,2360.0,1.0
+90,R007,Ganesh Kirana Store,True,due,2106,10:00-12:00,Hindi,D001,Rural / Semi-urban,3.0,2340.0,1.0
+91,R020,National Agency,True,due,2092,10:00-12:00,Assamese,D002,Rural / Semi-urban,3.0,2324.0,1.0
+92,R059,Sharma Agency,True,due,1919,17:00-19:00,Hindi,D006,Low,3.0,2132.0,1.0
+93,R099,Modern Daily Needs,True,due,1912,12:00-14:00,Hindi,D010,Rural / Semi-urban,3.0,2124.0,1.0
+94,R085,New Bharat Provisions,True,due,1901,17:00-19:00,Gujarati,D009,Low,3.0,2112.0,1.0
+95,R054,City Stores,True,due,1884,12:00-14:00,Telugu,D006,Rural / Semi-urban,3.0,2188.0,0.96
+96,R045,Sri Lakshmi Provision Store,True,due,1778,17:00-19:00,Gujarati,D005,Rural / Semi-urban,3.0,1976.0,1.0
+97,R077,Krishna Agency,True,due,1505,15:00-17:00,Bengali,D008,Rural / Semi-urban,3.0,1672.0,1.0
+98,R001,Sharma Traders,False,Do-Not-Call,0,15:00-17:00,,,,,,
+99,R025,Ganesh Daily Needs,False,Do-Not-Call,0,12:00-14:00,,,,,,
+100,R082,Patel Super Store,False,Do-Not-Call,0,17:00-19:00,,,,,,

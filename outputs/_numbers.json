@@ -1,0 +1,586 @@
+{
+ "Funnel_per_1000|Outlets in scope": [
+  1000,
+  1000,
+  1000
+ ],
+ "Funnel_per_1000|Outlets dialled": [
+  600,
+  500,
+  400
+ ],
+ "Funnel_per_1000|Connected conversations": [
+  270,
+  200,
+  140
+ ],
+ "Funnel_per_1000|Orders captured": [
+  89.1,
+  60,
+  39.2
+ ],
+ "Funnel_per_1000|Order value (billing price)": [
+  564551.856,
+  380169.6,
+  248377.472
+ ],
+ "Funnel_per_1000|Telecaller-days needed": [
+  5,
+  5,
+  5
+ ],
+ "Funnel_per_1000|Human calling cost": [
+  6000,
+  6000,
+  6000
+ ],
+ "Funnel_per_1000|Human cost per order": [
+  67.3400673400673,
+  100,
+  153.061224489796
+ ],
+ "Funnel_per_1000|Eligible outlets (not Do-Not-Call)": [
+  970,
+  970,
+  970
+ ],
+ "Funnel_per_1000|Dial attempts (incl. retries)": [
+  1552,
+  1552,
+  1552
+ ],
+ "Funnel_per_1000|Connected conversations#2": [
+  436.5,
+  533.5,
+  601.4
+ ],
+ "Funnel_per_1000|Unconnected attempts": [
+  1115.5,
+  1018.5,
+  950.6
+ ],
+ "Funnel_per_1000|Orders captured#2": [
+  109.125,
+  170.72,
+  228.532
+ ],
+ "Funnel_per_1000|AI average order value": [
+  6427.37649484536,
+  7007.24249072165,
+  7514.6252371134
+ ],
+ "Funnel_per_1000|Order value (billing price)#2": [
+  701387.46,
+  1196276.438016,
+  1717332.334688
+ ],
+ "Funnel_per_1000|AI cost per connected minute": [
+  3.51,
+  2.7,
+  2.16
+ ],
+ "Funnel_per_1000|Connected-call cost": [
+  4596.345,
+  3601.125,
+  2857.8528
+ ],
+ "Funnel_per_1000|Unconnected-attempt cost (telephony only)": [
+  261.027,
+  183.33,
+  136.8864
+ ],
+ "Funnel_per_1000|Escalated calls": [
+  65.475,
+  64.02,
+  48.112
+ ],
+ "Funnel_per_1000|Human cost of escalations": [
+  523.8,
+  512.16,
+  384.896
+ ],
+ "Funnel_per_1000|AI total variable cost": [
+  5381.172,
+  4296.615,
+  3379.6352
+ ],
+ "Funnel_per_1000|AI cost per order": [
+  49.312,
+  25.1676136363636,
+  14.788455008489
+ ],
+ "Funnel_per_1000|Additional orders": [
+  20.025,
+  110.72,
+  189.332
+ ],
+ "Funnel_per_1000|Order uplift": [
+  0.224747474747475,
+  1.84533333333333,
+  4.82989795918367
+ ],
+ "Funnel_per_1000|Additional order value": [
+  136835.604,
+  816106.838016,
+  1468954.862688
+ ],
+ "Funnel_per_1000|Net-new order value after cannibalisation": [
+  54734.2416,
+  489664.1028096,
+  1101716.147016
+ ],
+ "Funnel_per_1000|Incremental gross contribution to Marico": [
+  20142.2009088,
+  202720.938563174,
+  486517.850522265
+ ],
+ "Funnel_per_1000|Calling-cost saving vs human": [
+  618.828,
+  1703.385,
+  2620.3648
+ ],
+ "Funnel_per_1000|Total monthly benefit per 1,000 outlets": [
+  20761.0289088,
+  204424.323563174,
+  489138.215322265
+ ],
+ "Funnel_per_1000|Benefit per outlet per cycle": [
+  20.7610289088,
+  204.424323563174,
+  489.138215322265
+ ],
+ "Funnel_per_1000|Cost-per-order reduction vs human": [
+  0.2677168,
+  0.748323863636364,
+  0.903382093944539
+ ],
+ "Funnel_per_1000|Assortment: SKUs in a typical suggested basket vs lines in typical history order": [
+  3,
+  3,
+  3
+ ],
+ "Scale_5L_per_day|Outlets called in the peak day": [
+  500000,
+  500000,
+  500000
+ ],
+ "Scale_5L_per_day|Dial attempts": [
+  800000,
+  800000,
+  800000
+ ],
+ "Scale_5L_per_day|Connected conversations": [
+  225000,
+  275000,
+  310000
+ ],
+ "Scale_5L_per_day|Orders captured": [
+  56250,
+  88000,
+  117800
+ ],
+ "Scale_5L_per_day|Billed minutes": [
+  847500,
+  845000,
+  829000
+ ],
+ "Scale_5L_per_day|Peak concurrent call lines required": [
+  3390,
+  3380,
+  3316
+ ],
+ "Scale_5L_per_day|Escalated calls": [
+  33750,
+  33000,
+  24800
+ ],
+ "Scale_5L_per_day|Human escalation agents on shift that day": [
+  225,
+  220,
+  165.333333333333
+ ],
+ "Scale_5L_per_day|AI cost per connected minute": [
+  3.51,
+  2.7,
+  2.16
+ ],
+ "Scale_5L_per_day|Variable cost of the peak day (INR lakh)": [
+  25.038,
+  19.5075,
+  15.4368
+ ],
+ "Scale_5L_per_day|Variable cost per order at peak (INR)": [
+  44.512,
+  22.1676136363636,
+  13.1042444821732
+ ],
+ "Scale_5L_per_day|Outlets served by AI": [
+  300000,
+  600000,
+  1000000
+ ],
+ "Scale_5L_per_day|Eligible outlet-call-cycles per year": [
+  5895329.20652786,
+  11790658.4130557,
+  19651097.3550929
+ ],
+ "Scale_5L_per_day|Average outlets called per day": [
+  19651.0973550929,
+  39302.1947101857,
+  65503.6578503095
+ ],
+ "Scale_5L_per_day|Peak-day (5 lakh) as a multiple of average day": [
+  25.4438717067583,
+  12.7219358533792,
+  7.63316151202749
+ ],
+ "Scale_5L_per_day|Connected conversations per year": [
+  2652898.14293754,
+  6484862.12718064,
+  12183680.3601576
+ ],
+ "Scale_5L_per_day|Orders captured per year": [
+  663224.535734384,
+  2075155.88069781,
+  4629798.53685988
+ ],
+ "Scale_5L_per_day|AI variable cost per year (INR)": [
+  29521450.5346089,
+  46001253.7985369,
+  60670011.9302195
+ ],
+ "Scale_5L_per_day|Escalation agents (average staffing)": [
+  8.84299380979179,
+  17.2929656724817,
+  21.6598761958357
+ ],
+ "Scale_5L_per_day|Escalation staffing cost per year (INR)": [
+  3183477.77152504,
+  6225467.64209342,
+  7797555.43050085
+ ],
+ "Scale_5L_per_day|Fixed run cost per year (INR)": [
+  80000000,
+  60000000,
+  50000000
+ ],
+ "Scale_5L_per_day|Total annual run cost (INR)": [
+  112704928.306134,
+  112226721.44063,
+  118467567.36072
+ ],
+ "Scale_5L_per_day|in Rs crore": [
+  11.2704928306134,
+  11.222672144063,
+  11.846756736072
+ ],
+ "Scale_5L_per_day|All-in cost per order (INR)": [
+  169.93479920241,
+  54.0811042122253,
+  25.5880609960774
+ ],
+ "Scale_5L_per_day|Telecallers needed": [
+  163.759144625774,
+  393.021947101857,
+  818.795723128869
+ ],
+ "Scale_5L_per_day|Annual human cost (INR)": [
+  58953292.0652786,
+  141487900.956669,
+  294766460.326393
+ ],
+ "Scale_5L_per_day|in Rs crore#2": [
+  5.89532920652786,
+  14.1487900956669,
+  29.4766460326393
+ ],
+ "Scale_5L_per_day|Annual calling cost avoided vs human-equivalent (INR cr)": [
+  -5.37516362408554,
+  2.92611795160383,
+  17.6298892965672
+ ],
+ "Scale_5L_per_day|AI average order value (INR)": [
+  6427.37649484536,
+  7007.24249072165,
+  7514.6252371134
+ ],
+ "Scale_5L_per_day|AI-assisted order value per year (INR cr)": [
+  426.279379178391,
+  1454.11204620966,
+  3479.12009278379
+ ],
+ "Scale_5L_per_day|Incremental order value per year (INR cr)": [
+  25.5767627507034,
+  174.493445545159,
+  695.824018556759
+ ],
+ "Scale_5L_per_day|Incremental gross contribution per year (INR cr)": [
+  9.41224869225886,
+  72.2402864556958,
+  307.275886594665
+ ],
+ "Scale_5L_per_day|Net annual benefit after run cost (INR cr)": [
+  -1.85824413835453,
+  61.0176143116327,
+  295.429129858593
+ ],
+ "Scale_5L_per_day|Break-even incrementality (share of AI order value that must be new)": [
+  0.0718456972341765,
+  0.0186422386089719,
+  0.00771082746997287
+ ],
+ "Scale_5L_per_day|Outlet universe implied if 5 lakh/day were SUSTAINED": [
+  7404166.66666667,
+  7404166.66666667,
+  7404166.66666667
+ ],
+ "A|dnc_share": [
+  0.03,
+  0.03,
+  0.03
+ ],
+ "A|aov_base": [
+  6336.16,
+  6336.16,
+  6336.16
+ ],
+ "A|cycle_days": [
+  17.77,
+  17.77,
+  17.77
+ ],
+ "A|peak_share": [
+  0.4,
+  0.4,
+  0.4
+ ],
+ "A|headroom": [
+  1.71331440265683,
+  1.71331440265683,
+  1.71331440265683
+ ],
+ "A|cs_offer_rate": [
+  0.721649484536083,
+  0.721649484536083,
+  0.721649484536083
+ ],
+ "A|cs_value": [
+  1264,
+  1264,
+  1264
+ ],
+ "A|h_cost": [
+  30000,
+  30000,
+  30000
+ ],
+ "A|work_days": [
+  25,
+  25,
+  25
+ ],
+ "A|prod_hours": [
+  7.5,
+  7.5,
+  7.5
+ ],
+ "A|h_dials": [
+  120,
+  100,
+  80
+ ],
+ "A|h_cov": [
+  0.6,
+  0.5,
+  0.4
+ ],
+ "A|h_connect": [
+  0.45,
+  0.4,
+  0.35
+ ],
+ "A|h_conv": [
+  0.33,
+  0.3,
+  0.28
+ ],
+ "A|h_esc_min": [
+  3,
+  3,
+  3
+ ],
+ "A|ai_attempts": [
+  1.6,
+  1.6,
+  1.6
+ ],
+ "A|ai_connect": [
+  0.45,
+  0.55,
+  0.62
+ ],
+ "A|ai_conv": [
+  0.25,
+  0.32,
+  0.38
+ ],
+ "A|ai_min": [
+  3,
+  2.5,
+  2.2
+ ],
+ "A|ai_fail_min": [
+  0.3,
+  0.3,
+  0.3
+ ],
+ "A|esc_rate": [
+  0.15,
+  0.12,
+  0.08
+ ],
+ "A|basket_uplift": [
+  0,
+  0.08,
+  0.15
+ ],
+ "A|cs_accept": [
+  0.1,
+  0.18,
+  0.25
+ ],
+ "A|c_tel": [
+  0.78,
+  0.6,
+  0.48
+ ],
+ "A|c_stt": [
+  0.52,
+  0.4,
+  0.32
+ ],
+ "A|c_tts": [
+  0.78,
+  0.6,
+  0.48
+ ],
+ "A|c_llm": [
+  1.04,
+  0.8,
+  0.64
+ ],
+ "A|c_infra": [
+  0.39,
+  0.3,
+  0.24
+ ],
+ "A|overlap": [
+  0.6,
+  0.4,
+  0.25
+ ],
+ "A|realis": [
+  0.92,
+  0.92,
+  0.92
+ ],
+ "A|gm": [
+  0.4,
+  0.45,
+  0.48
+ ],
+ "A|out_day": [
+  500000,
+  500000,
+  500000
+ ],
+ "A|days_year": [
+  300,
+  300,
+  300
+ ],
+ "A|universe": [
+  300000,
+  600000,
+  1000000
+ ],
+ "A|incr_scale": [
+  0.06,
+  0.12,
+  0.2
+ ],
+ "A|peak_x": [
+  1.2,
+  1.2,
+  1.2
+ ],
+ "A|window_min": [
+  120,
+  120,
+  120
+ ],
+ "A|build": [
+  16000000,
+  12000000,
+  10000000
+ ],
+ "A|fixed_year": [
+  80000000,
+  60000000,
+  50000000
+ ],
+ "sens_net": [
+  [
+   "incrementality \\ connect rate",
+   0.4,
+   0.5,
+   0.55,
+   0.62,
+   0.7
+  ],
+  [
+   0.03,
+   3.24368026109085,
+   5.63949306693755,
+   6.83739946986091,
+   8.51446843395361,
+   10.431118678631
+  ],
+  [
+   0.06,
+   16.3782777984901,
+   22.0577399886866,
+   24.8974710837849,
+   28.8730946169224,
+   33.4166643690796
+  ],
+  [
+   0.09,
+   29.5128753358893,
+   38.4759869104356,
+   42.9575426977088,
+   49.2317207998912,
+   56.4022100595283
+  ],
+  [
+   0.12,
+   42.6474728732885,
+   54.8942338321847,
+   61.0176143116327,
+   69.59034698286,
+   79.387755749977
+  ],
+  [
+   0.2,
+   77.6730663063532,
+   98.6762256235154,
+   109.177805282097,
+   123.88001680411,
+   140.68254425784
+  ]
+ ],
+ "tests": {
+  "total": 37,
+  "pass": 37
+ }
+}

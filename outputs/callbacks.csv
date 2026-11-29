@@ -1,0 +1,4 @@
+call_id,retailer_id,when,reason
+CALL-20261129-R039-02,R039,after 17:00,retailer busy / refused for now
+CALL-20261129-R039-11,R039,sales-rep callback (preferred window),human requested
+CALL-20261129-R039-29,R039,evening (17:00-19:00),retailer busy / refused for now
