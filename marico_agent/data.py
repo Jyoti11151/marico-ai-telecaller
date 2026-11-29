@@ -38,7 +38,7 @@ class Data:
         add("info", "Nulls per sheet: " + ", ".join(f"{k}={int(v.isna().sum().sum())}" for k, v in x.items()))
         h = self.hist.copy()
         h["asof_date"] = (pd.to_datetime(h.Order_Date) + pd.to_timedelta(h.Days_Since_Last_Order, "D")).dt.strftime("%Y-%m-%d")
-        add("info", f"Order_Date + Days_Since_Last_Order = {sorted(h["asof_date"].unique())} for all rows -> history is as of {config.AS_OF}; inventory snapshot dated {sorted({v[2] for v in self.inv.values()})}")
+        add("info", f"Order_Date + Days_Since_Last_Order = {sorted(h['asof_date'].unique())} for all rows -> history is as of {config.AS_OF}; inventory snapshot dated {sorted({v[2] for v in self.inv.values()})}")
         orphan = set(h.SKU_ID) - set(self.prod.index)
         add("info" if not orphan else "error", f"Orphan SKU ids in history: {sorted(orphan) or 'none'}")
         dups = self.ret.Retailer_Name[self.ret.Retailer_Name.duplicated(keep=False)].unique()
