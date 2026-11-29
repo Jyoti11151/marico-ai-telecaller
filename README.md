@@ -12,7 +12,7 @@ Quick start: `pip install -r requirements.txt && python server.py` then open htt
 
 ---
 
-**Hosted demo:** deploy in one click via [Render](https://render.com/deploy?repo=https://github.com/Jyoti11151/marico-ai-telecaller) (uses `render.yaml`); open `/` for the voice demo (Chrome) and `/dashboard`.
+**Live demo:** https://marico-ai-telecaller.onrender.com (voice demo, use Chrome) and https://marico-ai-telecaller.onrender.com/dashboard (business dashboard). Free hosting: the first load after idle can take ~50 seconds. Redeploy your own copy in one click via [Render](https://render.com/deploy?repo=https://github.com/Jyoti11151/marico-ai-telecaller) (`render.yaml`).
 
 ---
 # Marico AI Telecalling Agent - General Trade (prototype + business case)
