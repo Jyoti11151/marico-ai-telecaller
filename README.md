@@ -11,6 +11,10 @@ Jyoti Ranjan Sethi (MA25M013), IIT Madras. Submission map, as the brief requests
 Quick start: `pip install -r requirements.txt && python server.py` then open http://localhost:8000 (voice demo, use Chrome) and http://localhost:8000/dashboard.
 
 ---
+
+**Hosted demo:** deploy in one click via [Render](https://render.com/deploy?repo=https://github.com/Jyoti11151/marico-ai-telecaller) (uses `render.yaml`); open `/` for the voice demo (Chrome) and `/dashboard`.
+
+---
 # Marico AI Telecalling Agent - General Trade (prototype + business case)
 
 Submission by **Jyoti Ranjan Sethi** (MA25M013, M.Tech Industrial Mathematics & Scientific Computing, IIT Madras) for the Marico x IIT Madras candidate challenge.
