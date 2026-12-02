@@ -1,6 +1,6 @@
 """Builds the JSON behind the business dashboard: live KPIs from SQLite + the commercial model (_numbers.json, _mc.json) + the ranked call list."""
 import os, json, csv
-from . import config, db, integrations
+from . import config, db, integrations, llm
 
 def _j(name):
     p = os.path.join(config.OUT, name)
@@ -25,4 +25,4 @@ def payload():
     return {"kpis": db.kpis(), "model": model, "mc": {k: MC.get(k) for k in ("p10", "p50", "p90", "hist_labels", "hist_pct", "tornado")} if MC else {},
             "orders": db.rows("SELECT order_id, retailer_id, distributor_id, order_value, status, needs_review, channel, dms_status, dms_ref FROM orders ORDER BY created_at DESC, order_id LIMIT 12"),
             "callbacks": db.rows("SELECT * FROM callbacks LIMIT 10"), "escalations": db.rows("SELECT * FROM escalations LIMIT 10"), "calllist": cl,
-            "llm_mode": os.environ.get("MARICO_LLM") or "off", "dms": "live" if os.environ.get("DMS_URL") else "mock"}
+            "llm_mode": os.environ.get("MARICO_LLM") or "off", "llm": llm.status(), "dms": "live" if os.environ.get("DMS_URL") else "mock"}

@@ -7,6 +7,18 @@ from .i18n import t, LANG_CODE, LANG_NAME
 from .recommend import recommended_basket, substitutes, cross_sell
 from .nlu import intents, is_yes, is_no
 
+# Turns the LLM may NEVER rephrase: identity/recording disclosure, read-back, confirmation, prices, discounts, escalation, DNC.
+PROTECTED_KEYS = {"greet", "confirm_identity", "readback", "done", "review_note", "price_info", "discount_deflect", "complaint_ack", "human_ack",
+                  "escalate_fail", "dnc_ack", "confirm_retry"}
+
+def names_of(data):
+    """Brand and product words that must survive any rephrasing (kept in Latin letters)."""
+    out = set()
+    for col in ("Brand", "Product_Name"):
+        for v in data.prod[col].unique():
+            out |= {w for w in str(v).replace("/", " ").split() if len(w) > 2 and w[0].isalpha()}
+    return out
+
 class CallSession:
     def __init__(self, data, retailer_id, now_hour=None, call_no=1):
         self.d, self.rid = data, retailer_id
@@ -20,6 +32,9 @@ class CallSession:
         self.final_order = None; self.confirm_utt = None; self.rushed = False; self.now_hour = now_hour
         self.hist_skus = set(data.history(retailer_id).SKU_ID)
         self.call_no = call_no
+        self.llm_calls = 0; self.llm_phrased = 0; self.llm_normalised = 0; self.llm_rejected = 0
+        self._keys = []; self._cur = None; self._rescuing = False; self._norm_done = False; self.turn_meta = {}
+        self._names = names_of(data)
         self.cid = f"CALL-{dt.date.today():%Y%m%d}-{retailer_id}-{call_no:02d}"
         self.w_agent = self.w_ret = self.turns = 0
 
@@ -66,12 +81,24 @@ class CallSession:
 
     # ------------------------------------------------------------ helpers
     def say(self, key, **kw):
-        txt = t(self.lang, key, **kw); self.w_agent += len(txt.split()); self.transcript.append(("agent", txt)); self.last_q = txt; return txt
+        self._keys.append(key); return self._speak(t(self.lang, key, **kw))
 
     def _emit(self, parts):
-        txt = " ".join(p for p in parts if p); self.w_agent += len(txt.split()); self.transcript.append(("agent", txt)); self.last_q = txt; return txt
+        return self._speak(" ".join(p for p in parts if p))
 
-    def _txt(self, key, **kw): return t(self.lang, key, **kw)
+    def _txt(self, key, **kw): self._keys.append(key); return t(self.lang, key, **kw)
+
+    def _speak(self, txt):
+        """Single exit for everything the agent says. The LLM may only re-phrase turns that are not compliance/money turns,
+        and only if llm.faithful() accepts the result; otherwise the rule-built text is spoken unchanged."""
+        keys, self._keys = self._keys, []
+        if llm.enabled() and txt.strip() and not (set(keys) & PROTECTED_KEYS) and self.llm_calls < config.LLM_MAX_CALLS_PER_SESSION:
+            self.llm_calls += 1; before = llm.STATS["phrase_rejected"]
+            ctx = next((x for who, x in reversed(self.transcript) if who == "retailer"), "")
+            alt = llm.phrase(txt, self.lang, LANG_NAME[self.lang], ctx=ctx, names=self._names, tone="brief, in a hurry" if self.rushed else "")
+            if alt: txt = alt; self.llm_phrased += 1; self.turn_meta["phrased"] = True
+            elif llm.STATS["phrase_rejected"] > before: self.llm_rejected += 1; self.turn_meta["phrase_rejected"] = True
+        self.w_agent += len(txt.split()); self.transcript.append(("agent", txt)); self.last_q = txt; return txt
 
     def unit_word(self, sku): return {"piece": "piece", "sachet": "sachet"}.get(self.d.unit(sku), "pack")
 
@@ -109,13 +136,31 @@ class CallSession:
     def handle(self, text, asr_conf=1.0):
         if self.ended: return ""
         self.turns += 1; self.w_ret += len(text.split()); self.transcript.append(("retailer", text))
+        self._keys = []; self.turn_meta = {}; self._norm_done = False; self._rescuing = False; self._cur = None
         new = nlu.detect_lang(text, self.lang)
         if new != self.lang: self.lang = new; self.lang_trace.append(new); self.events.append({"type": "language_switch", "to": new})
-        if asr_conf < 0.6: return self._unclear()
-        if llm.enabled() and self.state != "AWAIT_CONFIRM" and not nlu.has_signal(text):   # LLM only rescues unreadable speech; never decides confirmation
+        if asr_conf < 0.6: return self._unclear()                      # low-confidence audio is never "rescued" by an LLM
+        self._cur = text
+        if llm.enabled() and self.state != "AWAIT_CONFIRM" and not nlu.has_signal(text) and self.llm_calls < config.LLM_MAX_CALLS_PER_SESSION:   # LLM only rescues unreadable speech; never decides confirmation
+            self.llm_calls += 1; self._norm_done = True
             alt = llm.normalize(text, self.lang, self.state, self.last_q)
             self._log("llm_normalize", {"text": text}, alt or "no_result")
-            if alt: self.events.append({"type": "llm_normalised", "from": text, "to": alt}); text = alt
+            if alt: self.events.append({"type": "llm_normalised", "from": text, "to": alt}); self.llm_normalised += 1; self.turn_meta["normalised"] = True; text = alt; self._cur = alt
+        return self._core(text)
+
+    def _rescue(self):
+        """Second chance: the rules found nothing usable in this turn -> ask the LLM to restate it, then re-run the SAME rules.
+        Skipped at confirmation, for low-confidence audio, when already normalised this turn, or when the session budget is spent."""
+        if self._rescuing or self._norm_done or not self._cur or not llm.enabled() or self.state in ("AWAIT_CONFIRM", "END", "INIT") or self.llm_calls >= config.LLM_MAX_CALLS_PER_SESSION: return None
+        self.llm_calls += 1; self._norm_done = True
+        alt = llm.normalize(self._cur, self.lang, self.state, self.last_q); self._log("llm_normalize", {"text": self._cur, "stage": "after_rules_failed"}, alt or "no_result")
+        if not alt or alt.strip().lower() == self._cur.strip().lower(): return None
+        self.events.append({"type": "llm_normalised", "from": self._cur, "to": alt}); self.llm_normalised += 1; self.turn_meta["normalised"] = True
+        self._rescuing = True; self._cur = alt
+        try: return self._core(alt)
+        finally: self._rescuing = False
+
+    def _core(self, text):
         I = intents(text); s = self.state
         if I["abuse"]: self.tool_escalate("abusive/angry retailer", "sentiment"); return self._end("ESCALATED", [self._txt("escalate_fail")])
         if I["dnc"]:
@@ -164,6 +209,8 @@ class CallSession:
 
     # ------------------------------------------------------------ states
     def _unclear(self):
+        r = self._rescue()
+        if r is not None: return r
         self.failed += 1
         if self.failed > config.MAX_FAILED_UNDERSTAND:
             self.tool_escalate("Repeated failure to understand retailer (ASR/NLU)", "understanding"); return self._end("ESCALATED", [self._txt("escalate_fail")])
@@ -463,7 +510,8 @@ class CallSession:
                 "cross_sell_offered": bool(co), "cross_sell_accepted": bool(co and co.get("accepted")),
                 "cross_sell_sku": co["sku"] if co else None, "events": self.events,
                 "call_duration_sec": round(sec), "est_cost_inr": round(cost, 2), "turns": self.turns,
-                "tool_calls": len(self.tool_log)}
+                "tool_calls": len(self.tool_log),
+                "llm_usage": {"calls": self.llm_calls, "normalised": self.llm_normalised, "phrased": self.llm_phrased, "phrase_rejected": self.llm_rejected}}
 
 def ps_only(text):
     ps, q = nlu.extract_numbers(nlu.words_to_digits(text)); return bool(ps) and not q

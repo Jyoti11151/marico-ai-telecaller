@@ -11,13 +11,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from marico_agent.data import Data
 from marico_agent.agent import CallSession
 from marico_agent.i18n import BCP47
-from marico_agent import db, integrations, ordersvc, telephony, dashboard
+from marico_agent import db, integrations, ordersvc, telephony, dashboard, llm
 
 D = Data(); SESS = {}; HERE = os.path.dirname(os.path.abspath(__file__)); CNT = [0]
 
 def finish(s):
     """Persist a finished call (+ its order) and push the order to the distributor system (DMS)."""
     rec = s.record(); channel = "telephony" if s.cid in TEL else "voice_agent"
+    rec["summary"] = llm.summarize(s.transcript, rec)          # handover note for the sales rep: LLM when available, rules otherwise
     if rec["order"]:
         db.save_order(rec["order"], channel); rec["order"] = integrations.push_order(rec["order"])
     db.save_call(rec, channel); return rec
@@ -35,6 +36,8 @@ class H(BaseHTTPRequestHandler):
         if p == "/": return self._page("index.html")
         if p == "/dashboard": return self._page("dashboard.html")
         if p == "/api/dashboard": return self._json(200, dashboard.payload())
+        if p == "/healthz": return self._json(200, {"ok": True})
+        if p == "/api/status": return self._json(200, {"ok": True, "llm": llm.status(), "dms": "live" if os.environ.get("DMS_URL") else "mock", "retailers": len(D.ret)})
         if p == "/api/retailers":
             return self._json(200, [{"id": r, "name": x.Retailer_Name, "lang": x.Preferred_Language, "city": x.City, "dnc": x.Do_Not_Call_Flag == "Yes"} for r, x in D.ret.iterrows()])
         db.seed_if_empty()
@@ -55,12 +58,12 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/start":
             CNT[0] += 1; s = CallSession(D, body["retailer_id"], call_no=CNT[0] + 100); g = s.start(); SESS[s.cid] = s
             if g is None: finish(s)
-            return self._json(200, {"call_id": s.cid, "reply": g, "blocked": g is None, "tts_lang": BCP47[s.lang]})
+            return self._json(200, {"call_id": s.cid, "reply": g, "blocked": g is None, "tts_lang": BCP47[s.lang], "llm": s.turn_meta})
         if p == "/api/turn":
             s = SESS.get(body.get("call_id"))
             if not s: return self._json(404, {"error": "unknown call_id"})
             r = s.handle(body["text"], float(body.get("confidence", 1.0))); rec = finish(s) if s.ended else None
-            return self._json(200, {"reply": r, "ended": s.ended, "status": s.status, "tts_lang": BCP47[s.lang], "order": {k: v["qty"] for k, v in s.order.items()},
+            return self._json(200, {"reply": r, "ended": s.ended, "status": s.status, "tts_lang": BCP47[s.lang], "llm": s.turn_meta, "order": {k: v["qty"] for k, v in s.order.items()},
                                     "value": s.tool_value() if s.order else 0, "record": rec})
         if p == "/api/orders":
             order, errs = ordersvc.capture(D, body, channel=body.get("channel", "api"))

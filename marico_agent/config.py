@@ -12,6 +12,7 @@ OVERDUE_BUMP_CAP = 1.25
 SANITY_CAP_X = 2.0              # never suggest > 2x the max of (last, prev, avg) qty
 REVIEW_VALUE_FLOOR_INR = 25000  # orders above max(3x typical, this) are flagged for human review
 MAX_FAILED_UNDERSTAND = 2
+LLM_MAX_CALLS_PER_SESSION = 24   # budget guard: LLM calls (rescue + phrasing) per call; beyond it the rules speak
 
 # per-minute cost stack, INR (ASSUMPTIONS - public list-price ballparks, negotiable at scale)
 COST_PER_MIN = {"telephony": 0.60, "stt": 0.40, "tts": 0.60, "llm": 0.80, "infra_qa": 0.30}

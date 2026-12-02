@@ -5,7 +5,15 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: python server.py
-    healthCheckPath: /api/retailers
+    healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: MARICO_LLM            # "anthropic" = Claude layer on (falls back to rules if no key); remove for pure rules
+        value: anthropic
+      - key: MARICO_LLM_MODEL
+        value: claude-haiku-5-5
+      - key: MARICO_LLM_HOURLY_CAP # protects a public demo from running up an API bill
+        value: "400"
+      - key: ANTHROPIC_API_KEY     # set in the Render dashboard; never commit it
+        sync: false

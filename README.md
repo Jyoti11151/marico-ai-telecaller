@@ -55,11 +55,19 @@ See `docs/ASSUMPTIONS.md` for what is real, derived and assumed.
 ```
 python server.py                      # voice demo http://localhost:8000  |  dashboard http://localhost:8000/dashboard
 python tests/run_scenarios.py         # 37 conversation scenarios
-python tests/test_platform.py         # 22 platform tests (API, DMS, telephony webhook, LLM guardrails, dashboard)
+python tests/test_platform.py         # 22 platform tests (+ tests/test_llm.py: 35 LLM guardrail tests) (API, DMS, telephony webhook, LLM guardrails, dashboard)
 python tools/build_dashboard.py       # self-contained snapshot: outputs/dashboard.html (open by double-click)
 # order capture:  curl -X POST localhost:8000/api/orders -d '{"retailer_id":"R005","lines":[{"sku_id":"P001","qty":12}]}'
 # optional LLM:   MARICO_LLM=anthropic ANTHROPIC_API_KEY=... python server.py   (off by default; never decides confirmation)
 # real DMS:       DMS_URL=https://dms.example/orders python server.py             (default: in-process mock)
 # telephony:      point a Twilio-style voice webhook at  POST /telephony/voice?rid=<RetailerID>
 ```
+### v3: LLM-assisted agent (see `docs/LLM_LAYER.md`)
+```
+MARICO_LLM=anthropic ANTHROPIC_API_KEY=... python server.py   # Claude understands unreadable speech, phrases replies naturally / in 10 languages, writes the post-call note
+python tests/test_llm.py                                       # 35 offline guardrail tests (mock LLM, mutation-checked protected turns)
+curl localhost:8000/api/status                                 # LLM mode, model, key configured?, counters
+```
+The LLM only phrases and understands. Stock, price, MOQ, confirmation and compliance turns stay in code; every LLM output is validated (`llm.faithful`) and falls back to the rule-built reply.
+
 Honest scope: the live Claude call and live carrier telephony are implemented as adapters but were not run against real services; the DMS is a mock; understanding is rule-based unless the LLM is enabled.

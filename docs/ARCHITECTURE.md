@@ -55,3 +55,6 @@ Compliance: TRAI/DND scrubbing, call-recording consent line (already in greeting
 | Dashboard | `web/dashboard.html` at `/dashboard`; static snapshot `outputs/dashboard.html` (`python tools/build_dashboard.py`) | Built. Live KPIs from SQLite, commercial model, Monte Carlo risk, ranked call list. |
 
 Order flow: call ends CONFIRMED -> `finish()` -> SQLite (call + order + lines) -> DMS push (idempotent) -> dashboard.
+
+## LLM layer (v3)
+`marico_agent/llm.py` adds three validated LLM jobs on top of the rule engine - understand unreadable speech, phrase replies naturally and in the retailer's language, write the post-call handover note. Protected turns (disclosure, read-back, confirmation, prices, discounts, escalation, DNC) are never rephrased and the LLM is bypassed at confirmation. Full contract, guards and test strategy: `docs/LLM_LAYER.md`.

@@ -10,9 +10,10 @@ main{max-width:960px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-templ
 #log{height:380px;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .m{padding:8px 10px;max-width:85%}.ai{background:var(--ai);align-self:flex-start}.me{background:var(--me);align-self:flex-end}
 button,select,input{font:inherit;padding:8px 12px;border:1px solid var(--mut);background:var(--bg);color:var(--fg)}button{cursor:pointer;background:var(--acc);color:#fff;border:0}
+.tag{font-size:12px;font-weight:400;padding:2px 8px;background:var(--ai);color:var(--acc);vertical-align:middle}.m small{display:block;color:var(--mut);font-size:11px}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}input{flex:1;min-width:160px}pre{white-space:pre-wrap;font-size:13px;margin:0}
 </style></head><body><main>
-<div class="card"><h1>AI Telecaller - Marico General Trade (synthetic data)</h1>
+<div class="card"><h1>AI Telecaller - Marico General Trade (synthetic data) <span id="llm" class="tag">LLM: ...</span></h1>
 <div class="row"><select id="ret"></select><button id="start">Start call</button><button id="mic" disabled>Speak</button></div>
 <div id="log" style="margin-top:8px"></div>
 <div class="row"><input id="txt" placeholder="Type retailer reply (or press Speak)" disabled><button id="send" disabled>Send</button></div>
@@ -21,14 +22,16 @@ button,select,input{font:inherit;padding:8px 12px;border:1px solid var(--mut);ba
 </main><script>
 let call=null;const $=id=>document.getElementById(id);
 fetch('/api/retailers').then(r=>r.json()).then(rs=>{$('ret').innerHTML=rs.map(r=>`<option value="${r.id}">${r.id} - ${r.name} (${r.lang}${r.dnc?', DNC':''})</option>`).join('')});
-function add(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e9}
+function add(c,t,tag){const d=document.createElement('div');d.className='m '+c;d.textContent=t;if(tag){const s=document.createElement('small');s.textContent=tag;d.appendChild(s)}$('log').appendChild(d);$('log').scrollTop=1e9}
+const lt=m=>m&&(m.phrased||m.normalised)?'LLM '+[m.normalised?'understood':'',m.phrased?'phrased':''].filter(Boolean).join(' + '):'';
+fetch('/api/status').then(r=>r.json()).then(j=>{const l=j.llm;$('llm').textContent=l.active?'LLM on ('+l.mode+(l.model?': '+l.model:'')+')':(l.mode==='anthropic'?'LLM: waiting for API key (rules mode)':'LLM off (rules mode)')}).catch(()=>{});
 function speak(t,l){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u)}
 async function post(u,b){return (await fetch(u,{method:'POST',body:JSON.stringify(b)})).json()}
 $('start').onclick=async()=>{$('log').innerHTML='';const r=await post('/api/start',{retailer_id:$('ret').value});
  if(r.blocked){add('ai','[BLOCKED] Do-Not-Call retailer - agent refuses to dial.');return}
- call=r.call_id;add('ai',r.reply);speak(r.reply,r.tts_lang);['txt','send','mic'].forEach(i=>$(i).disabled=false)};
+ call=r.call_id;add('ai',r.reply,lt(r.llm));speak(r.reply,r.tts_lang);['txt','send','mic'].forEach(i=>$(i).disabled=false)};
 async function turn(t,conf=1){if(!t||!call)return;add('me',t);$('txt').value='';const r=await post('/api/turn',{call_id:call,text:t,confidence:conf});
- add('ai',r.reply);speak(r.reply,r.tts_lang);$('order').textContent=JSON.stringify(r.order)+'  Rs '+r.value;if(r.ended){$('rec').textContent=JSON.stringify(r.record,null,1);['txt','send','mic'].forEach(i=>$(i).disabled=true)}}
+ add('ai',r.reply,lt(r.llm));speak(r.reply,r.tts_lang);$('order').textContent=JSON.stringify(r.order)+'  Rs '+r.value;if(r.ended){$('rec').textContent=(r.record.summary?'NOTE FOR SALES REP ['+r.record.summary.source+', '+r.record.summary.sentiment+']: '+r.record.summary.summary+(r.record.summary.follow_up?' Follow-up: '+r.record.summary.follow_up:'')+'\n\n':'')+JSON.stringify(r.record,null,1);['txt','send','mic'].forEach(i=>$(i).disabled=true)}}
 $('send').onclick=()=>turn($('txt').value);$('txt').onkeydown=e=>{if(e.key==='Enter')turn($('txt').value)};
 $('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Speech recognition not supported in this browser');return}
  const r=new SR();r.lang='hi-IN';r.onresult=e=>{const a=e.results[0][0];turn(a.transcript,a.confidence)};r.start()};
