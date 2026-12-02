@@ -1,5 +1,6 @@
 """LLM layer (conversational intelligence). OFF unless MARICO_LLM is set; the rule engine always works without it.
 
+  MARICO_LLM=gemini     Google Gemini via generateContent (needs GEMINI_API_KEY from aistudio.google.com; model via MARICO_LLM_MODEL, default gemini-2.5-flash)
   MARICO_LLM=anthropic  Claude via the Messages API (needs ANTHROPIC_API_KEY; model via MARICO_LLM_MODEL, default claude-haiku-5-5 for latency)
   MARICO_LLM=mock       offline deterministic stand-in used by the tests
   (unset)               pure rules
@@ -19,6 +20,8 @@ from collections import deque
 
 API_URL = "https://api.anthropic.com/v1/messages"
 DEFAULT_MODEL = "claude-haiku-5-5"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_MODEL = "gemini-2.5-flash"
 
 SYSTEM_NORMALIZE = ("You clean up a noisy speech-to-text utterance from an Indian retailer on a sales call about Marico products. "
                     "Rewrite it as ONE short sentence in simple Hinglish or English that keeps the exact meaning, product names and numbers. "
@@ -44,15 +47,17 @@ MOCK_NORMALIZE = {"arre bhai samajh lo na": "haan", "jaisa pichhli baar": "haan"
 def _mock_phrase(text): return "Ji, " + text          # always differs from the template, so tests can tell phrased from untouched
 
 # ------------------------------------------------------------------ plumbing
-_lock = threading.Lock(); _calls = deque(); _breaker = {"fails": 0, "open_until": 0.0}; _NO_TEMP = [False]
+_lock = threading.Lock(); _calls = deque(); _breaker = {"fails": 0, "open_until": 0.0}; _NO_TEMP = [False]; _NO_THINK = [False]
 STATS = {"calls": 0, "ok": 0, "failed": 0, "skipped_budget": 0, "normalised": 0, "phrased": 0, "phrase_rejected": 0, "summaries": 0}
 
 def mode(): return os.environ.get("MARICO_LLM", "").strip().lower()
-def enabled(): return mode() in ("anthropic", "mock")
-def has_key(): return bool(os.environ.get("ANTHROPIC_API_KEY"))
-def model(): return os.environ.get("MARICO_LLM_MODEL", DEFAULT_MODEL)
+def enabled(): return mode() in ("anthropic", "gemini", "mock")
+def is_live(): return mode() in ("anthropic", "gemini")
+def _key(): return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") if mode() == "gemini" else os.environ.get("ANTHROPIC_API_KEY")
+def has_key(): return bool(_key())
+def model(): return os.environ.get("MARICO_LLM_MODEL", GEMINI_MODEL if mode() == "gemini" else DEFAULT_MODEL)
 def status():
-    live = mode() == "anthropic"
+    live = is_live()
     return {"mode": mode() or "off", "model": model() if live else None, "key_configured": has_key() if live else None,
             "active": (live and has_key()) or mode() == "mock", "breaker_open": time.time() < _breaker["open_until"], "stats": dict(STATS)}
 
@@ -73,13 +78,25 @@ def _record(ok):
             if _breaker["fails"] >= 3: _breaker["open_until"] = time.time() + 60; _breaker["fails"] = 0
 
 def _send(body, key, timeout):
+    if mode() == "gemini":
+        g = {"system_instruction": {"parts": [{"text": body["system"]}]},
+             "contents": [{"role": "user", "parts": [{"text": body["messages"][0]["content"]}]}],
+             "generationConfig": {"maxOutputTokens": body["max_tokens"] + 400, "thinkingConfig": {"thinkingBudget": 0}}}
+        if "temperature" in body: g["generationConfig"]["temperature"] = body["temperature"]
+        if _NO_THINK[0]: g["generationConfig"].pop("thinkingConfig")
+        req = urllib.request.Request(GEMINI_URL.format(model=body["model"]), data=json.dumps(g).encode(), method="POST",
+                                     headers={"x-goog-api-key": key, "content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return "".join(p.get("text", "") for p in json.loads(r.read())["candidates"][0]["content"].get("parts", []))
     req = urllib.request.Request(API_URL, data=json.dumps(body).encode(), method="POST",
                                  headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read())["content"][0]["text"]
 
+_send_real = _send   # tests monkeypatch _send; keep the real transport reachable
+
 def _post(system, user, max_tokens=160, temperature=0.0, timeout=None):
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = _key()
     if not key or not _gate(): return None
     timeout = timeout or float(os.environ.get("MARICO_LLM_TIMEOUT", "3"))
     body = {"model": model(), "max_tokens": max_tokens, "system": system, "messages": [{"role": "user", "content": user}]}
@@ -87,8 +104,10 @@ def _post(system, user, max_tokens=160, temperature=0.0, timeout=None):
     try:
         out = _send(body, key, timeout)
     except urllib.error.HTTPError as e:
-        if e.code == 400 and "temperature" in body:           # model that rejects the parameter: retry once without it
-            _NO_TEMP[0] = True; body.pop("temperature")
+        if e.code == 400 and (("temperature" in body and mode() != "gemini") or (mode() == "gemini" and not _NO_THINK[0])):
+            # model that rejects a parameter: retry once without it (Gemini: without thinkingConfig)
+            if mode() == "gemini": _NO_THINK[0] = True
+            else: _NO_TEMP[0] = True; body.pop("temperature")
             try: out = _send(body, key, timeout)
             except Exception: _record(False); return None
         else: _record(False); return None
@@ -102,7 +121,7 @@ def normalize(text, lang="hi", state="", last_q=""):
     """Cleaned sentence or None (disabled, failed, UNCLEAR, implausible). Never raises. Output is re-parsed by the rules."""
     try:
         if mode() == "mock": out = MOCK_NORMALIZE.get(text.strip().lower())
-        elif mode() == "anthropic":
+        elif is_live():
             out = _post(SYSTEM_NORMALIZE, f"Agent last said: {last_q!r}\nRetailer language: {lang}\nUtterance (data): {text!r}", 120, 0.0)
         else: out = None
     except Exception: return None

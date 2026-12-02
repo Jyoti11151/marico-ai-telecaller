@@ -9,11 +9,11 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
-      - key: MARICO_LLM            # "anthropic" = Claude layer on (falls back to rules if no key); remove for pure rules
-        value: anthropic
+      - key: MARICO_LLM            # "gemini" = Google Gemini layer on ("anthropic" also supported) (falls back to rules if no key); remove for pure rules
+        value: gemini
       - key: MARICO_LLM_MODEL
-        value: claude-haiku-5-5
+        value: gemini-2.5-flash
       - key: MARICO_LLM_HOURLY_CAP # protects a public demo from running up an API bill
         value: "400"
-      - key: ANTHROPIC_API_KEY     # set in the Render dashboard; never commit it
+      - key: GEMINI_API_KEY        # create at aistudio.google.com, set in the Render dashboard; never commit it
         sync: false

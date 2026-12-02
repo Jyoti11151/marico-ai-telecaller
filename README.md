@@ -77,3 +77,5 @@ Honest scope: the live Claude call and live carrier telephony are implemented as
 - Hindi (and other Indic) speech recognition returns **Devanagari**; `marico_agent/scripts.py` romanises it at the single `nlu.norm()` entry point, so every rule works unchanged. 34 parity tests in `tests/test_native_script.py`.
 - Redesigned voice demo (`web/index.html`): light/dark theme, call-stage stepper, typing indicator, retailer profile + "why this basket" table, live cart, tool-call feed, call stats, outcome card with LLM/rule sales note, order/transcript download, hands-free mode, Roman/Devanagari suggestions, STT language + voice settings, 8 one-click scripted demo calls.
 - New endpoints: `GET /api/retailers/<id>`, `GET /api/demos?retailer_id=`, `/static/*`; `view` object on `/api/start` and `/api/turn`.
+
+**LLM provider:** set `MARICO_LLM=gemini` + `GEMINI_API_KEY` (free key from aistudio.google.com) to use Google Gemini (default `gemini-2.5-flash`); `MARICO_LLM=anthropic` + `ANTHROPIC_API_KEY` still works. Same guardrails either way.

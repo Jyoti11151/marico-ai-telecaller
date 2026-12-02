@@ -113,4 +113,23 @@ check("summary falls back to rules when LLM is off", sm2["source"] == "rules" an
 bad = llm.summarize.__globals__["_post"]; llm._post = lambda *a, **k: 'sure! {"summary": 5, "sentiment": "angry"}'; os.environ["MARICO_LLM"] = "anthropic"
 check("malformed LLM summary -> rule-based fallback", llm.summarize(s.transcript, rec)["source"] == "rules")
 llm._post = bad
+
+# ---- Gemini transport (fake local endpoint: request shape + response parsing)
+llm._send = llm._send_real; os.environ["MARICO_LLM_TIMEOUT"] = "3"
+import json, http.server, threading as _th
+_seen = {}
+class _G(http.server.BaseHTTPRequestHandler):
+    def do_POST(self):
+        _seen["path"] = self.path; _seen["key"] = self.headers.get("x-goog-api-key"); _seen["body"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        out = json.dumps({"candidates": [{"content": {"parts": [{"text": "haan"}]}}]}).encode()
+        self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out)
+    def log_message(self, *a): pass
+_gs = http.server.HTTPServer(("127.0.0.1", 0), _G); _th.Thread(target=_gs.serve_forever, daemon=True).start()
+os.environ["NO_PROXY"] = os.environ["no_proxy"] = "127.0.0.1"; os.environ["MARICO_LLM"] = "gemini"; os.environ["GEMINI_API_KEY"] = "test-key"; llm.GEMINI_URL = f"http://127.0.0.1:{_gs.server_address[1]}/v1beta/models/{{model}}:generateContent"
+llm._calls.clear(); llm._breaker.update(fails=0, open_until=0.0)
+r = llm.normalize("arre bhai samajh lo na")
+check("gemini: key header, model in path, system+user, temperature 0", r == "haan" and _seen["key"] == "test-key" and "gemini-2.5-flash" in _seen["path"] and _seen["body"]["generationConfig"]["temperature"] == 0 and _seen["body"]["system_instruction"]["parts"][0]["text"] and "samajh" in _seen["body"]["contents"][0]["parts"][0]["text"], _seen)
+check("gemini: status active with model", llm.status()["active"] and llm.status()["model"] == "gemini-2.5-flash", llm.status())
+os.environ.pop("GEMINI_API_KEY"); check("gemini: no key -> inactive, rules fallback", not llm.status()["active"] and llm.normalize("kuch bhi") is None)
+os.environ.pop("MARICO_LLM")
 print(f"\n{sum(res)}/{len(res)} LLM tests passed"); sys.exit(0 if all(res) else 1)

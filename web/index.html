@@ -166,8 +166,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function setTheme(t){document.documentElement.dataset.theme=t;store.set('theme',t);$('theme').innerHTML=ic(t==='dark'?'sun':'moon')}
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');setTheme(document.documentElement.dataset.theme||'light');
 api('/api/status').then(j=>{const l=j.llm,e=$('llm');e.className='status '+(l.active?'on':'wait');
-  e.lastChild.textContent=l.active?'LLM on - '+(l.model||l.mode):(l.mode==='anthropic'?'LLM waiting for API key - rules mode':'Rules mode');
-  e.title=l.active?'Claude understands unreadable speech, phrases replies naturally and writes the sales note. Orders stay rule-controlled.':'Fully working without an LLM. Add ANTHROPIC_API_KEY on the server to enable the LLM layer.'}).catch(()=>{});
+  e.lastChild.textContent=l.active?'LLM on - '+(l.model||l.mode):(l.mode==='anthropic'||l.mode==='gemini'?'LLM waiting for API key - rules mode':'Rules mode');
+  e.title=l.active?'The LLM understands unreadable speech, phrases replies naturally and writes the sales note. Orders stay rule-controlled.':'Fully working without an LLM. Add GEMINI_API_KEY on the server to enable the LLM layer.'}).catch(()=>{});
 
 /* ---------- retailers + profile ---------- */
 async function loadRetailers(){
