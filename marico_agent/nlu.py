@@ -2,12 +2,14 @@
 (Production design replaces this with LLM tool-calling; the deterministic tool layer is unchanged.)"""
 import re
 import unicodedata
+from .scripts import romanize
 
 NUMW = {"ek": 1, "one": 1, "do": 2, "two": 2, "teen": 3, "three": 3, "char": 4, "chaar": 4, "four": 4,
         "paanch": 5, "panch": 5, "five": 5, "chhe": 6, "chhah": 6, "che": 6, "six": 6, "saat": 7, "seven": 7,
         "aath": 8, "eight": 8, "nau": 9, "nine": 9, "das": 10, "ten": 10, "gyarah": 11, "eleven": 11,
         "barah": 12, "baarah": 12, "twelve": 12, "pandrah": 15, "fifteen": 15, "bees": 20, "twenty": 20,
-        "pachees": 25, "tees": 30, "thirty": 30, "chalis": 40, "pachas": 50, "fifty": 50, "sau": 100, "hundred": 100}
+        "pachees": 25, "tees": 30, "thirty": 30, "chalis": 40, "pachas": 50, "fifty": 50, "sau": 100, "hundred": 100,
+        "terah": 13, "chaudah": 14, "solah": 16, "satrah": 17, "atharah": 18, "unnis": 19, "saathh": 60, "sattar": 70, "assi": 80, "nabbe": 90}
 UNIT_WORDS = r"(?:piece|pieces|pcs|pc|litre|litres|ltr|liter|liters|darjan|dozen|dozens|box|boxes|carton|cartons|peti|petti|bottle|bottles|pack|packs|sachet|sachets|dabba|case|cases|nag)"
 BOX_WORDS = {"box", "boxes", "carton", "cartons", "peti", "petti", "dabba", "case", "cases"}
 DOZEN_WORDS = {"darjan", "dozen", "dozens", "dozan"}
@@ -33,7 +35,7 @@ SCRIPT_LANG = [("ऀ", "ॿ", "hi"), ("஀", "௿", "ta"), ("઀", "૿", "gu"),
                ("ಀ", "೿", "kn"), ("ഀ", "ൿ", "ml"), ("ঀ", "৿", "bn"), ("଀", "୿", "or")]
 
 def norm(t):
-    t = unicodedata.normalize("NFKC", t).lower()
+    t = romanize(unicodedata.normalize("NFKC", t)).lower()      # Devanagari speech (Chrome hi-IN) -> the romanised words every rule below expects
     t = re.sub(r"[?!.,;:।]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -101,6 +103,7 @@ def words_to_digits(t):
     n = re.sub(r"\b(ek|do|one|two)\b(?=\s+" + UNIT_WORDS + r"\b)", lambda m: str(NUMW[m.group(1)]), n)
     n = re.sub(r"\b(ke|ki|ka)\s+(ek|do)\b", lambda m: m.group(1) + " " + str(NUMW[m.group(2)]), n)
     n = re.sub(r"\b(ek|one)\s+(?=\d)", "", n)
+    n = re.sub(r"\b(ek|do|teen|char|chaar|paanch|panch|chhe|saat|aath|nau|one|two|three|four|five)\s+sau\b", lambda m: str(NUMW[m.group(1)] * 100), n)   # 'do sau' = 200
     for w, v in NUMW.items():
         if w in ("ek", "do", "one", "two"): continue
         n = re.sub(r"\b" + w + r"\b", str(v), n)

@@ -1,37 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marico AI Telecaller - Business Dashboard</title>
-<style>
-:root{--bg:#f2f5f3;--card:#fff;--ink:#0f2a24;--mid:#5b6b66;--line:#d5ddd9;--green:#0b6e4f;--amber:#e8a33d;--red:#c2410c;--sage:#7fb8a4}
-@media (prefers-color-scheme:dark){:root{--bg:#0c1714;--card:#13231f;--ink:#e6f0ec;--mid:#9db3ab;--line:#26403a;--green:#3fb68b;--amber:#e8a33d;--red:#f08a5d;--sage:#4d8f7b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Calibri,Segoe UI,Arial,sans-serif}
-header{background:#0f2a24;color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-header h1{margin:0;font:700 22px Cambria,Georgia,serif}header p{margin:2px 0 0;color:#cfe3da;font-size:13px}
-.badges span{display:inline-block;margin-left:8px;padding:3px 10px;border:1px solid #3d6b5d;border-radius:3px;font-size:12px;color:#cfe3da}
-.badges a{color:#e8a33d;margin-left:12px;font-size:13px}
-main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
-h2{font:700 15px Cambria,Georgia,serif;margin:0 0 10px;color:var(--green)}
-.tag{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--mid);margin:22px 0 8px}
-.grid{display:grid;gap:12px}.k{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);padding:14px 16px;min-width:0}
-.kpi b{display:block;font:700 26px Cambria,Georgia,serif}.kpi span{color:var(--mid);font-size:12px}
-.kpi.hi{background:var(--green);color:#fff;border-color:var(--green)}.kpi.hi span{color:#d8efe6}
-table{width:100%;border-collapse:collapse;font-size:12.5px}th{text-align:left;color:var(--mid);font-weight:600;border-bottom:1px solid var(--line);padding:5px 6px}
-td{padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.num{text-align:right}.wrap{overflow-x:auto}
-.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}.bar i{display:block;height:16px;background:var(--green);min-width:2px}.bar i.h{background:var(--mid)}
-.bar .l{width:92px;color:var(--mid)}.bar .v{font-weight:700}
-.pill{padding:1px 8px;border-radius:2px;font-size:11px;font-weight:700;background:var(--line)}.pill.ok{background:var(--green);color:#fff}.pill.warn{background:var(--amber);color:#0f2a24}.pill.bad{background:var(--red);color:#fff}
-.note{color:var(--mid);font-size:12px;margin-top:8px}svg{width:100%;height:auto;display:block}
-</style></head><body>
-<header><div><h1>AI Telecaller - Business Dashboard</h1><p>Marico General Trade | live operations + commercial model | synthetic data</p></div>
-<div class="badges"><span id="b-llm"></span><span id="b-dms"></span><span id="b-tests"></span><a href="/">Voice demo</a></div></header>
-<main id="app"><p>Loading...</p></main>
+<title>AI Telecaller - Business Dashboard</title><link rel="icon" href="/static/favicon.svg"><link rel="stylesheet" href="/static/app.css">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>svg.chart,main svg{width:100%;height:auto;display:block}.note{color:var(--mut);font-size:12.5px;margin-top:8px}</style></head><body>
+<header class="topbar"><a class="brand" href="/"><img src="/static/favicon.svg" alt=""><span>AI Telecaller<small>Business dashboard &middot; synthetic data</small></span></a>
+<nav class="nav"><a href="/">Voice demo</a><a class="on" href="/dashboard">Dashboard</a><a href="https://github.com/Jyoti11151/marico-ai-telecaller" target="_blank" rel="noopener">GitHub</a></nav><span class="spacer"></span>
+<span class="chip" id="b-llm"></span><span class="chip" id="b-dms"></span><span class="chip ok" id="b-tests"></span>
+<button class="btn icon-btn ghost" onclick="var d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',d.dataset.theme)}catch(e){}" aria-label="Toggle dark mode">&#9680;</button></header>
+<main class="dash" id="app"><p class="muted">Loading...</p></main>
 <script>
 const $=s=>document.querySelector(s), f=(n,d=0)=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d}), inr=n=>'Rs '+f(n);
 const cls=s=>({CONFIRMED:'ok',CALLBACK:'warn',ESCALATED:'warn',DECLINED:'',DNC:'bad',NOT_CALLED_DNC:'bad',WRONG_PERSON:'warn'}[s]||'');
 const NM={incr_scale:'Incrementality',universe:'Served outlet universe',ai_conv:'AI conversion',ai_connect:'AI connect rate',gm:'Gross margin',h_cost:'Human cost',ai_min:'Call duration',fixed_year:'Fixed run cost',basket_uplift:'Basket uplift'};
 function bars(rows,max,unit=''){return rows.map(r=>`<div class="bar"><span class="l">${r[0]}</span><i class="${r[2]||''}" style="width:${Math.max(1,r[1]/max*100*.55)}%"></i><span class="v">${f(r[1],r[3]||0)}${unit}</span></div>`).join('')}
 function hist(mc){const L=mc.hist_labels.slice(0,12),V=mc.hist_pct.slice(0,12),m=Math.max(...V),w=400/L.length;
- return `<svg viewBox="0 0 400 140" role="img" aria-label="Monte Carlo histogram">${V.map((v,i)=>`<rect x="${i*w+2}" y="${110-v/m*100}" width="${w-4}" height="${v/m*100}" fill="var(--green)"/><text x="${i*w+w/2}" y="126" font-size="9" text-anchor="middle" fill="var(--mid)">${L[i]}</text>`).join('')}</svg>`}
+ return `<svg viewBox="0 0 400 140" role="img" aria-label="Monte Carlo histogram">${V.map((v,i)=>`<rect x="${i*w+2}" y="${110-v/m*100}" width="${w-4}" height="${v/m*100}" fill="var(--brand)"/><text x="${i*w+w/2}" y="126" font-size="9" text-anchor="middle" fill="var(--mut)">${L[i]}</text>`).join('')}</svg>`}
 function render(d){
  const k=d.kpis,m=d.model||{},mc=d.mc||{},fu=m.funnel,sc=m.scale;
  $('#b-llm').textContent='LLM: '+d.llm_mode; $('#b-dms').textContent='DMS: '+d.dms; $('#b-tests').textContent=m.tests?`Tests ${m.tests.pass}/${m.tests.total}`:'';

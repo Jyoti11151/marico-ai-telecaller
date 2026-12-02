@@ -499,9 +499,13 @@ class CallSession:
         return r
 
     # ------------------------------------------------------------ result
+    def live_stats(self):
+        """(estimated call seconds, estimated cost in INR) so far - same formula as the call record, usable mid-call for the UI."""
+        sec = (self.w_agent + self.w_ret) * config.SECONDS_PER_WORD + self.turns * config.TURN_LATENCY_SEC
+        return sec, sec / 60 * sum(config.COST_PER_MIN.values())
+
     def record(self):
-        sec = self.w_agent * config.SECONDS_PER_WORD + self.w_ret * config.SECONDS_PER_WORD + self.turns * config.TURN_LATENCY_SEC
-        cost = sec / 60 * sum(config.COST_PER_MIN.values())
+        sec, cost = self.live_stats()
         fo = self.final_order
         co = self.cross_offer
         return {"call_id": self.cid, "retailer_id": self.rid, "distributor_id": self.dist, "language_trace": [LANG_NAME[x] for x in self.lang_trace],

@@ -71,3 +71,9 @@ curl localhost:8000/api/status                                 # LLM mode, model
 The LLM only phrases and understands. Stock, price, MOQ, confirmation and compliance turns stay in code; every LLM output is validated (`llm.faithful`) and falls back to the rule-built reply.
 
 Honest scope: the live Claude call and live carrier telephony are implemented as adapters but were not run against real services; the DMS is a mock; understanding is rule-based unless the LLM is enabled.
+
+
+## v3.1 - native-script understanding + new UI
+- Hindi (and other Indic) speech recognition returns **Devanagari**; `marico_agent/scripts.py` romanises it at the single `nlu.norm()` entry point, so every rule works unchanged. 34 parity tests in `tests/test_native_script.py`.
+- Redesigned voice demo (`web/index.html`): light/dark theme, call-stage stepper, typing indicator, retailer profile + "why this basket" table, live cart, tool-call feed, call stats, outcome card with LLM/rule sales note, order/transcript download, hands-free mode, Roman/Devanagari suggestions, STT language + voice settings, 8 one-click scripted demo calls.
+- New endpoints: `GET /api/retailers/<id>`, `GET /api/demos?retailer_id=`, `/static/*`; `view` object on `/api/start` and `/api/turn`.

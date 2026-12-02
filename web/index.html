@@ -1,38 +1,306 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marico AI Telecaller - demo</title>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Telecaller - Marico General Trade</title>
+<meta name="description" content="Voice AI sales agent for General Trade retailers: personalised baskets, stock-checked orders, read-back confirmation. Synthetic data demo.">
+<link rel="icon" href="/static/favicon.svg"><link rel="stylesheet" href="/static/app.css">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--bg:#fff;--fg:#14213d;--mut:#5c6b80;--card:#f3f5f9;--acc:#0b6e4f;--ai:#e6f2ee;--me:#e8ecf5}
-@media (prefers-color-scheme:dark){:root{--bg:#10151f;--fg:#e8edf5;--mut:#98a5b8;--card:#1a2230;--acc:#3ecf9b;--ai:#163029;--me:#222c3f}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:960px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:2fr 1fr}
-@media(max-width:760px){main{grid-template-columns:1fr}}
-.card{background:var(--card);padding:14px}h1{font-size:20px;margin:0 0 8px}h2{font-size:15px;margin:0 0 8px;color:var(--mut)}
-#log{height:380px;overflow:auto;display:flex;flex-direction:column;gap:8px}
-.m{padding:8px 10px;max-width:85%}.ai{background:var(--ai);align-self:flex-start}.me{background:var(--me);align-self:flex-end}
-button,select,input{font:inherit;padding:8px 12px;border:1px solid var(--mut);background:var(--bg);color:var(--fg)}button{cursor:pointer;background:var(--acc);color:#fff;border:0}
-.tag{font-size:12px;font-weight:400;padding:2px 8px;background:var(--ai);color:var(--acc);vertical-align:middle}.m small{display:block;color:var(--mut);font-size:11px}
-.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}input{flex:1;min-width:160px}pre{white-space:pre-wrap;font-size:13px;margin:0}
-</style></head><body><main>
-<div class="card"><h1>AI Telecaller - Marico General Trade (synthetic data) <span id="llm" class="tag">LLM: ...</span></h1>
-<div class="row"><select id="ret"></select><button id="start">Start call</button><button id="mic" disabled>Speak</button></div>
-<div id="log" style="margin-top:8px"></div>
-<div class="row"><input id="txt" placeholder="Type retailer reply (or press Speak)" disabled><button id="send" disabled>Send</button></div>
-<p style="color:var(--mut);font-size:13px">Voice uses your browser's speech recognition and synthesis (Chrome/Edge). Simulated call - synthetic TEST contacts only.</p></div>
-<div class="card"><h2>Live order</h2><pre id="order">-</pre><h2 style="margin-top:12px">Call record</h2><pre id="rec">-</pre></div>
-</main><script>
-let call=null;const $=id=>document.getElementById(id);
-fetch('/api/retailers').then(r=>r.json()).then(rs=>{$('ret').innerHTML=rs.map(r=>`<option value="${r.id}">${r.id} - ${r.name} (${r.lang}${r.dnc?', DNC':''})</option>`).join('')});
-function add(c,t,tag){const d=document.createElement('div');d.className='m '+c;d.textContent=t;if(tag){const s=document.createElement('small');s.textContent=tag;d.appendChild(s)}$('log').appendChild(d);$('log').scrollTop=1e9}
+.app{position:relative;z-index:1;display:grid;gap:16px;padding:18px clamp(12px,3vw,28px) 36px;max-width:1500px;margin:0 auto;grid-template-columns:330px minmax(0,1fr) 350px;align-items:start}
+.col{display:grid;gap:16px;min-width:0}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 340px}.app>.col.left{grid-column:1/-1;grid-row:2}.app>.call{grid-row:1}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.app>.call{grid-row:1}.app>.col.right{grid-row:2}.app>.col.left{grid-row:3}}
+/* retailer profile */
+.pick{display:flex;gap:8px}.pick select{flex:1;min-width:0}
+.who{display:flex;gap:12px;align-items:center;margin:14px 0 10px}
+.avatar{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px;background:linear-gradient(135deg,var(--brand),#0e7490);flex:none}
+.who b{font-size:17px;letter-spacing:-.01em;display:block}.who span{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fact{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.fact small{display:block;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.fact b{font-size:14px}
+.warnbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--bad) 10%,transparent);border:1px solid color-mix(in srgb,var(--bad) 30%,transparent);color:var(--bad);font-size:13px;font-weight:600}
+details.plan summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+details.plan summary::-webkit-details-marker{display:none}details.plan summary::after{content:"+";font-size:18px}details.plan[open] summary::after{content:"\2212"}
+.plan table{font-size:12px;margin-top:10px}.plan td,.plan th{padding:6px 5px}.plan tr.in td{background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.due{display:inline-block;width:48px;height:6px;border-radius:4px;background:var(--line);vertical-align:middle;margin-right:5px;overflow:hidden}.due i{display:block;height:100%;background:var(--brand2)}
+.formula{font-size:12px;color:var(--mut);background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:10px}
+/* call panel */
+.call{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:640px}
+.stepper{display:flex;gap:0;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface2);overflow-x:auto}
+.step{flex:1;min-width:92px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mut);position:relative}
+.step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface);font-size:12px;flex:none;transition:.25s}
+.step::after{content:"";flex:1;height:2px;background:var(--line);margin:0 8px;border-radius:2px}.step:last-child::after{display:none}
+.step.on{color:var(--brand)}.step.on b{border-color:var(--brand);background:var(--brand);color:var(--brand-ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 20%,transparent)}
+.step.done b{border-color:var(--ok);background:var(--ok);color:#fff}.step.done::after{background:var(--ok)}
+.step small{display:block;font-weight:600;font-size:11px;opacity:.85}
+#log{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;min-height:340px;max-height:60vh;scroll-behavior:smooth}
+.empty{margin:auto;text-align:center;color:var(--mut);max-width:360px}.empty .big{font-size:40px}.empty h3{margin:6px 0 4px;color:var(--ink);text-transform:none;letter-spacing:0;font-size:18px}
+.msg{display:flex;gap:10px;max-width:88%;animation:pop .25s ease-out}.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg .av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--brand),#0e7490);color:#fff}.msg.me .av{background:var(--me);color:var(--ink);border:1px solid var(--line)}
+.msg .av svg{width:16px;height:16px}
+.bubble{padding:10px 13px;border-radius:16px;background:var(--ai);border:1px solid color-mix(in srgb,var(--brand) 14%,var(--line));border-top-left-radius:6px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me .bubble{background:var(--me);border-color:var(--line);border-top-left-radius:16px;border-top-right-radius:6px}
+.meta{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:11px;color:var(--mut)}.meta .chip{font-size:10.5px;padding:2px 8px}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:var(--surface2);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bob 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}@keyframes bob{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.dock{border-top:1px solid var(--line);padding:12px 16px 14px;background:var(--surface);display:grid;gap:10px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
+.sugg button{border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));background:color-mix(in srgb,var(--brand) 7%,transparent);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500;transition:.15s}
+.sugg button:hover{background:color-mix(in srgb,var(--brand) 16%,transparent);transform:translateY(-1px)}
+.compose{display:flex;gap:8px;align-items:center}.compose .field{flex:1}
+.mic{position:relative}.mic.live{background:var(--bad);color:#fff;border-color:transparent}.mic.live::after{content:"";position:absolute;inset:-6px;border-radius:16px;border:2px solid var(--bad);animation:ring 1.2s infinite}
+@keyframes ring{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+.caption{font-size:13px;color:var(--mut);min-height:20px;font-style:italic}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}.switch input{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:.2s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.switch input:checked{background:var(--brand)}.switch input:checked::after{left:18px}
+details.voice{font-size:13px}details.voice summary{cursor:pointer;color:var(--mut);font-weight:600}.voicegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.voicegrid label{display:grid;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
+.demo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.demo select{max-width:300px}
+/* cart + internals */
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);animation:pop .25s}.cart-line:last-of-type{border-bottom:0}
+.cart-line b{font-size:14px}.cart-line .v{font-weight:800;text-align:right}.cart-line small{color:var(--mut)}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#0e7490);color:#fff}.total b{font-size:22px;letter-spacing:-.02em}
+.feed{display:grid;gap:6px;max-height:250px;overflow:auto}.tool{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:12px;padding:6px 8px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);animation:pop .2s}
+.tool svg{width:16px;height:16px;color:var(--ok)}.tool code{font-weight:700;color:var(--brand)}.tool span{color:var(--mut);display:block;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.stat small{display:block;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.outcome h3{display:flex;align-items:center;justify-content:space-between}
+.note{margin-top:10px;padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:13.5px}.note small{display:block;color:var(--mut);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;box-shadow:var(--shadow);max-width:90vw}
+.skeleton{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--line),var(--surface2),var(--line));background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:12.5px;padding:0 16px 28px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2M15.5 8.5a5 5 0 0 1 0 7.1"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><line x1="12" y1="8" x2="12" y2="4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+</defs></svg>
+<style>svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}</style>
+
+<header class="topbar">
+  <a class="brand" href="/"><img src="/static/favicon.svg" alt=""><span>AI Telecaller<small>Marico General Trade &middot; synthetic data</small></span></a>
+  <nav class="nav"><a class="on" href="/">Voice demo</a><a href="/dashboard">Dashboard</a><a href="https://github.com/Jyoti11151/marico-ai-telecaller" target="_blank" rel="noopener">GitHub</a></nav>
+  <span class="spacer"></span>
+  <span class="status" id="llm" title="LLM layer status"><i></i><span>Checking&hellip;</span></span>
+  <button class="btn icon-btn ghost" id="theme" aria-label="Toggle dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+</header>
+
+<div class="app">
+  <!-- LEFT: who is being called + why -->
+  <div class="col left">
+    <section class="card" aria-label="Retailer">
+      <h2>Retailer</h2>
+      <div class="pick"><select class="field" id="ret" aria-label="Choose a retailer"></select></div>
+      <div id="profile"><div class="skeleton" style="margin:16px 0"></div><div class="skeleton" style="width:70%"></div></div>
+    </section>
+    <section class="card" aria-label="Agent plan">
+      <details class="plan" open><summary>Why this basket?</summary><div id="plan"><p class="muted">Pick a retailer.</p></div></details>
+    </section>
+  </div>
+
+  <!-- CENTRE: the call -->
+  <section class="card call" aria-label="Call">
+    <div class="stepper" id="stepper"></div>
+    <div id="log" aria-live="polite">
+      <div class="empty"><div class="big">&#128222;</div><h3>Ready to call</h3><p>Press <b>Start call</b>, then speak, type, tap a suggestion, or run a ready-made demo. The agent greets, recommends from purchase history, checks stock, reads the order back and only then asks for a yes.</p></div>
+    </div>
+    <div class="dock">
+      <div class="sugg" id="sugg"></div>
+      <div class="caption" id="caption"></div>
+      <div class="compose">
+        <button class="btn icon-btn mic" id="mic" aria-label="Speak" disabled><svg class="i"><use href="#i-mic"/></svg></button>
+        <input class="field" id="txt" placeholder="Type the retailer's reply, or press the mic" autocomplete="off" disabled>
+        <button class="btn primary icon-btn" id="send" aria-label="Send" disabled><svg class="i"><use href="#i-send"/></svg></button>
+      </div>
+      <div class="tools">
+        <button class="btn primary" id="start"><svg class="i"><use href="#i-phone"/></svg>Start call</button>
+        <button class="btn danger" id="end" disabled><svg class="i"><use href="#i-stop"/></svg>End</button>
+        <label class="switch" title="After the agent speaks, start listening automatically"><input type="checkbox" id="hands"><span>Hands-free</span></label>
+        <label class="switch" title="Show suggestions in Devanagari (what Hindi voice recognition returns)"><input type="checkbox" id="deva"><span>&#2342;&#2375;&#2357;&#2344;&#2366;&#2327;&#2352;&#2368;</span></label>
+        <button class="btn ghost icon-btn" id="mute" aria-label="Mute agent voice" title="Mute agent voice"><svg class="i"><use href="#i-vol"/></svg></button>
+      </div>
+      <div class="demo"><span class="muted" style="font-size:13px;font-weight:600">Auto-demo</span><select class="field" id="demos" aria-label="Choose a scripted call"></select><button class="btn" id="play"><svg class="i"><use href="#i-play"/></svg>Play</button></div>
+      <details class="voice"><summary>Voice settings</summary><div class="voicegrid">
+        <label>Listen in<select class="field" id="sttlang"></select></label>
+        <label>Agent speech speed <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="1"></label>
+        <label>Agent voice<select class="field" id="voicesel"><option value="">Automatic</option></select></label></div>
+        <p class="muted" style="margin:8px 0 0">Voice recognition and speech use your browser (Chrome or Edge work best). Hindi speech arrives in Devanagari and is understood natively.</p></details>
+    </div>
+  </section>
+
+  <!-- RIGHT: live order + under the hood -->
+  <div class="col right">
+    <section class="card" aria-label="Live order"><h2>Live order</h2><div id="cart"><p class="muted" style="margin:0">Nothing yet. Lines appear here as the retailer orders; each one is stock-checked.</p></div><div class="total" id="total" hidden><span>Order value (billing price)</span><b id="tv">Rs 0</b></div></section>
+    <section class="card outcome" id="outcome" hidden></section>
+    <section class="card" aria-label="Call statistics"><h2>Call</h2><div class="stats">
+      <div class="stat"><small>Turns</small><b id="s-turns">0</b></div><div class="stat"><small>Est. duration</small><b id="s-dur">0:00</b></div>
+      <div class="stat"><small>Est. AI cost</small><b id="s-cost">Rs 0</b></div><div class="stat"><small>Language</small><b id="s-lang" style="font-size:14px">-</b></div></div></section>
+    <section class="card" aria-label="Under the hood"><h2>Under the hood</h2><div class="feed" id="feed"><p class="muted" style="margin:0">Every guarded tool call the agent makes shows up here: inventory checks, line validation, read-back, finalisation.</p></div></section>
+  </div>
+</div>
+<footer>Simulated calls to synthetic TEST contacts &middot; no real phone calls are made &middot; <a href="https://github.com/Jyoti11151/marico-ai-telecaller" target="_blank" rel="noopener">source on GitHub</a></footer>
+
+<script>
+const $=id=>document.getElementById(id), ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const inr=n=>'Rs '+Number(n).toLocaleString('en-IN',{maximumFractionDigits:0});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const S={rid:null,p:null,call:null,ended:true,busy:false,transcript:[],order:null,record:null,state:'INIT',listening:false,rec:null,speaking:false,demoStop:false,demos:[],recog:0};
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(t,ms=3200){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+async function api(u,b){const r=await fetch(u,b===undefined?{}:{method:'POST',body:JSON.stringify(b),headers:{'content-type':'application/json'}});if(!r.ok)throw new Error(u+' -> '+r.status);return r.json()}
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- theme + status ---------- */
+function setTheme(t){document.documentElement.dataset.theme=t;store.set('theme',t);$('theme').innerHTML=ic(t==='dark'?'sun':'moon')}
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');setTheme(document.documentElement.dataset.theme||'light');
+api('/api/status').then(j=>{const l=j.llm,e=$('llm');e.className='status '+(l.active?'on':'wait');
+  e.lastChild.textContent=l.active?'LLM on - '+(l.model||l.mode):(l.mode==='anthropic'?'LLM waiting for API key - rules mode':'Rules mode');
+  e.title=l.active?'Claude understands unreadable speech, phrases replies naturally and writes the sales note. Orders stay rule-controlled.':'Fully working without an LLM. Add ANTHROPIC_API_KEY on the server to enable the LLM layer.'}).catch(()=>{});
+
+/* ---------- retailers + profile ---------- */
+async function loadRetailers(){
+  const rs=await api('/api/retailers'),sel=$('ret');sel.innerHTML='';
+  rs.forEach(r=>{const o=el('option');o.value=r.id;o.textContent=`${r.id} - ${r.name} (${r.lang}${r.dnc?', Do-Not-Call':''})`;sel.appendChild(o)});
+  const q=new URLSearchParams(location.search).get('r');sel.value=q&&rs.some(r=>r.id===q)?q:(rs.find(r=>!r.dnc&&r.id==='R005')||rs.find(r=>!r.dnc)).id;
+  sel.onchange=()=>{if(!S.ended&&!confirm('End the current call and switch retailer?')){sel.value=S.rid;return}endCall(true);loadProfile(sel.value)};
+  loadProfile(sel.value)}
+const SEGMENT={High:'ok',Medium:'brand',Low:'warn','Rural / Semi-urban':'warn'};
+async function loadProfile(rid){
+  S.rid=rid;S.p=null;$('profile').innerHTML='<div class="skeleton" style="margin:16px 0"></div><div class="skeleton" style="width:70%"></div>';
+  try{const p=await api('/api/retailers/'+rid);S.p=p;renderProfile(p);renderPlan(p);fillDemos(rid);fillStt(p.stt_lang);renderSugg()}catch(e){$('profile').innerHTML='<p class="muted">Could not load the retailer. The free server may be waking up - try again in a few seconds.</p>'}}
+function renderProfile(p){
+  const ini=p.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  $('profile').innerHTML=`<div class="who"><div class="avatar">${esc(ini)}</div><div><b>${esc(p.name)}</b><span>${esc(p.id)} &middot; ${esc(p.city)}, ${esc(p.state)}</span></div></div>
+  <div class="chips"><span class="chip brand">${esc(p.language)}</span><span class="chip ${SEGMENT[p.segment]||''}">${esc(p.segment)}</span><span class="chip">${esc(p.outlet_type)}</span>${p.priority_rank?`<span class="chip ok" title="Ranked by expected order value x propensity x segment weight">Call priority #${p.priority_rank} of ${p.callable}</span>`:''}</div>
+  <div class="facts"><div class="fact"><small>Prefers calls</small><b>${esc(p.window)}</b></div><div class="fact"><small>Orders every</small><b>${p.cycle_days} days</b></div>
+  <div class="fact"><small>Typical order</small><b>${inr(p.typical_order)}</b></div><div class="fact"><small>Distributor</small><b>${esc(p.distributor)}</b></div></div>
+  <div class="fact" style="margin-top:8px"><small>Preferred brands</small><b>${esc(p.brands)}</b></div>
+  <div class="fact" style="margin-top:8px"><small>Cross-sell opportunity</small><b style="font-size:13px">${esc(p.cross_sell)}</b></div>
+  ${p.dnc?'<div class="warnbox">Do-Not-Call retailer. The agent will refuse to dial - try it.</div>':''}`}
+function renderPlan(p){
+  if(p.dnc){$('plan').innerHTML='<p class="muted">No plan: this retailer is on the Do-Not-Call list.</p>';return}
+  const rows=p.plan.slice(0,8).map(c=>`<tr class="${c.in_basket?'in':''}"><td title="${esc(c.label)}">${esc(c.label.replace('Parachute','Para.').replace('Advansed ','Adv. '))}${c.in_basket?' <span class="chip ok" style="font-size:10px;padding:0 6px">basket</span>':''}</td>
+   <td class="num">${c.last}/${c.prev}/${c.avg}</td><td><span class="due"><i style="width:${Math.min(100,c.due/1.5*100)}%"></i></span>${c.due}</td><td class="num"><b>${c.qty}</b>${c.qty<c.suggested_qty?`<small class="muted"> (${c.suggested_qty})</small>`:''}</td><td class="num">${c.avail}</td></tr>`).join('');
+  $('plan').innerHTML=`<div class="wrap"><table><tr><th>SKU</th><th class="num" title="last / previous / avg monthly units">L/P/A</th><th title="days since last order / purchase cycle">Due</th><th class="num" title="suggested quantity after the stock cap">Qty</th><th class="num">Stock</th></tr>${rows}</table></div>
+  <div class="formula"><b>qty</b> = (0.5&middot;last + 0.2&middot;prev + 0.3&middot;avg) &times; clamp(due, 0.8, 1.25), capped at 2&times; history and at distributor stock. A SKU is a candidate when <b>due &ge; 0.6</b> and it is in stock; the top 3 by score make the basket. (Brackets show the quantity before the stock cap.)</div>`}
+
+/* ---------- demos + suggestions ---------- */
+async function fillDemos(rid){try{S.demos=await api('/api/demos?retailer_id='+rid)}catch(e){S.demos=[]}const s=$('demos');s.innerHTML='';S.demos.forEach((d,i)=>{const o=el('option');o.value=i;o.textContent=d.title;s.appendChild(o)})}
+const TOPQ=()=>{const c=S.p&&S.p.plan.find(x=>x.qty>0);return c?{label:c.label,q:Math.min(c.qty,c.suggested_qty)}:{label:'Parachute Coconut Oil 500 ml',q:12}};
+function chipsFor(st){const deva=$('deva').checked,t=TOPQ();const C=(r,d)=>({t:deva?d:r});
+  const yes=C('Haan confirm kar dijiye','हाँ कन्फर्म कर दीजिए'),no=C('Nahi bas','नहीं बस');
+  if(st==='INIT'||st==='GREETING')return[C('Haan ji, boliye','हां जी, बोलिए'),C('Abhi busy hoon, kal shaam call karna','अभी बिज़ी हूं, कल शाम कॉल करना'),C('Galat number hai','गलत नंबर है'),C('Dobara call mat karna','दोबारा कॉल मत करना')];
+  if(st==='AWAIT_CONFIRM')return[yes,C('Nahi, 15 kar do','नहीं, 15 कर दो'),C('Cancel kar do','कैंसिल कर दो')];
+  if(st==='CROSS')return[C('Haan add kar do','हाँ ऐड कर दो'),no];
+  if(st==='CLARIFY')return[C('12 piece','12 पीस'),C('24 piece','24 पीस'),C('Pichhli baar jitna','पिछली बार जितना')];
+  if(st==='END')return[];
+  return[C('Haan theek hai','हाँ ठीक है'),{t:deva?`${t.label} के ${t.q} पीस चाहिए`:`${t.label} ke ${t.q} piece chahiye`},C('Pichhli baar jitna','पिछली बार जितना'),C('Rate kya hai?','रेट क्या है'),C('Discount milega kya?','डिस्काउंट मिलेगा क्या'),C('Manager se baat karao','मैनेजर से बात कराओ'),no]}
+function renderSugg(){const b=$('sugg');b.innerHTML='';if(S.ended){b.innerHTML='<span class="muted" style="font-size:13px">Suggested replies appear during a call.</span>';return}
+  chipsFor(S.state).forEach(c=>{const x=el('button');x.textContent=c.t;x.onclick=()=>send(c.t);b.appendChild(x)})}
+$('deva').onchange=renderSugg;
+
+/* ---------- stepper / cart / feed / stats ---------- */
+const STEPS=[['Greeting',['INIT','GREETING']],['Order capture',['DISCOVERY','OFFER_BASKET','CLARIFY','CROSS']],['Read-back & confirm',['AWAIT_CONFIRM']],['Done',['END']]];
+const STATE_LABEL={INIT:'dialling',GREETING:'identity check',DISCOVERY:'listening',OFFER_BASKET:'basket offered',CLARIFY:'clarifying',CROSS:'cross-sell',AWAIT_CONFIRM:'awaiting yes',END:'closed'};
+function renderStepper(st){const idx=STEPS.findIndex(s=>s[1].includes(st));$('stepper').innerHTML=STEPS.map((s,i)=>`<div class="step ${i<idx||st==='END'&&i<3?'done':''} ${i===idx?'on':''}"><b>${i<idx||st==='END'&&i<3?ic('check').replace('class="i"','class="i" style="width:13px;height:13px;stroke-width:3"'):i+1}</b><span>${s[0]}<small>${i===idx?STATE_LABEL[st]||'':''}</small></span></div>`).join('')}
+const ORIGIN={ai_recommendation:'AI suggestion',retailer:'Retailer asked',cross_sell:'Cross-sell','cross-sell':'Cross-sell',reminder:'Reminder',history:'From history'};
+function renderCart(v){const c=$('cart');if(!v.lines.length){c.innerHTML='<p class="muted" style="margin:0">Nothing yet. Lines appear here as the retailer orders; each one is stock-checked.</p>';$('total').hidden=true;return}
+  c.innerHTML=v.lines.map(l=>`<div class="cart-line"><b>${esc(l.name)}</b><span class="v">${inr(l.value)}</span><small>${l.qty} ${esc(l.unit)} &times; ${inr(l.price)} <span class="chip" style="font-size:10.5px;padding:1px 8px">${esc(ORIGIN[l.origin]||l.origin)}</span></small><small class="chip ok" style="justify-self:end;font-size:10.5px;padding:1px 8px">in stock</small></div>`).join('');
+  $('total').hidden=false;$('tv').textContent=inr(v.value)}
+function renderFeed(v,reset){const f=$('feed');if(reset)f.innerHTML='';v.tools.forEach(t=>{if(f.firstElementChild&&f.firstElementChild.tagName==='P')f.innerHTML='';
+  const d=el('div','tool',`${ic('check')}<div><code>${esc(t.tool)}</code><span>${esc(t.args)} &rarr; ${esc(t.result)}</span></div>`);f.appendChild(d);f.scrollTop=1e9})}
+function renderStats(v){$('s-turns').textContent=v.turns;const m=Math.floor(v.seconds/60),s=String(v.seconds%60).padStart(2,'0');$('s-dur').textContent=m+':'+s;$('s-cost').textContent='Rs '+v.cost_inr.toFixed(2);$('s-lang').textContent=[...new Set(v.langs)].join(' > ')}
+function applyView(v,reset){S.state=v.state;renderStepper(v.state);renderCart(v);renderFeed(v,reset);renderStats(v);renderSugg()}
+
+/* ---------- chat ---------- */
+function say(who,text,tag){const log=$('log');if(log.querySelector('.empty'))log.innerHTML='';
+  const m=el('div','msg '+who),t=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  m.innerHTML=`<div class="av">${ic(who==='me'?'user':'bot')}</div><div><div class="bubble"></div><div class="meta">${t}${tag?`<span class="chip brand">${esc(tag)}</span>`:''}</div></div>`;
+  m.querySelector('.bubble').textContent=text;log.appendChild(m);log.scrollTop=1e9;S.transcript.push({who:who==='me'?'Retailer':'Agent',text,t});return m}
+function sysmsg(t){const log=$('log');if(log.querySelector('.empty'))log.innerHTML='';log.appendChild(el('div','sys',esc(t)));log.scrollTop=1e9}
+function typing(on){let t=$('typ');if(on&&!t){t=el('div','msg','<div class="av">'+ic('bot')+'</div><div class="bubble typing"><i></i><i></i><i></i></div>');t.id='typ';$('log').appendChild(t);$('log').scrollTop=1e9}else if(!on&&t)t.remove()}
 const lt=m=>m&&(m.phrased||m.normalised)?'LLM '+[m.normalised?'understood':'',m.phrased?'phrased':''].filter(Boolean).join(' + '):'';
-fetch('/api/status').then(r=>r.json()).then(j=>{const l=j.llm;$('llm').textContent=l.active?'LLM on ('+l.mode+(l.model?': '+l.model:'')+')':(l.mode==='anthropic'?'LLM: waiting for API key (rules mode)':'LLM off (rules mode)')}).catch(()=>{});
-function speak(t,l){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u)}
-async function post(u,b){return (await fetch(u,{method:'POST',body:JSON.stringify(b)})).json()}
-$('start').onclick=async()=>{$('log').innerHTML='';const r=await post('/api/start',{retailer_id:$('ret').value});
- if(r.blocked){add('ai','[BLOCKED] Do-Not-Call retailer - agent refuses to dial.');return}
- call=r.call_id;add('ai',r.reply,lt(r.llm));speak(r.reply,r.tts_lang);['txt','send','mic'].forEach(i=>$(i).disabled=false)};
-async function turn(t,conf=1){if(!t||!call)return;add('me',t);$('txt').value='';const r=await post('/api/turn',{call_id:call,text:t,confidence:conf});
- add('ai',r.reply,lt(r.llm));speak(r.reply,r.tts_lang);$('order').textContent=JSON.stringify(r.order)+'  Rs '+r.value;if(r.ended){$('rec').textContent=(r.record.summary?'NOTE FOR SALES REP ['+r.record.summary.source+', '+r.record.summary.sentiment+']: '+r.record.summary.summary+(r.record.summary.follow_up?' Follow-up: '+r.record.summary.follow_up:'')+'\n\n':'')+JSON.stringify(r.record,null,1);['txt','send','mic'].forEach(i=>$(i).disabled=true)}}
-$('send').onclick=()=>turn($('txt').value);$('txt').onkeydown=e=>{if(e.key==='Enter')turn($('txt').value)};
-$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Speech recognition not supported in this browser');return}
- const r=new SR();r.lang='hi-IN';r.onresult=e=>{const a=e.results[0][0];turn(a.transcript,a.confidence)};r.start()};
+function setBusy(b){S.busy=b;['txt','send','mic'].forEach(i=>$(i).disabled=b||S.ended);$('end').disabled=S.ended;$('start').disabled=!S.ended||b;$('play').disabled=b||(!S.ended&&!S.demoRun)}
+
+async function startCall(){
+  if(!S.p)return;if(!S.ended)endCall(true);stopSpeech();S.transcript=[];S.record=null;S.ended=false;$('outcome').hidden=true;$('log').innerHTML='';$('feed').innerHTML='';setBusy(true);
+  try{const r=await api('/api/start',{retailer_id:S.rid});
+    if(r.blocked){S.ended=true;sysmsg('BLOCKED: this retailer is on the Do-Not-Call list. The agent refuses to dial.');applyView(r.view,true);renderBlocked();setBusy(false);return}
+    S.call=r.call_id;sysmsg('Call connected - '+S.p.name+' ('+S.p.language+')');await sleep(350);say('ai',r.reply,lt(r.llm));applyView(r.view,true);speak(r.reply,r.tts_lang);setBusy(false);$('txt').focus()}
+  catch(e){S.ended=true;setBusy(false);toast('Could not start the call. The free server may be waking up - try again.')}}
+function renderBlocked(){const o=$('outcome');o.hidden=false;o.innerHTML='<h3>Outcome <span class="chip bad">NOT CALLED</span></h3><div class="note">Do-Not-Call flag honoured: no call was placed and no retailer data was used.</div>'}
+async function send(text,opts={}){text=(text||'').trim();if(!text||S.ended||S.busy)return;stopSpeech();stopListening();$('txt').value='';say('me',text);setBusy(true);typing(true);
+  try{const t0=Date.now(),r=await api('/api/turn',{call_id:S.call,text,confidence:opts.conf??1});await sleep(Math.max(0,500-(Date.now()-t0)));typing(false);
+    if(r.reply)say('ai',r.reply,lt(r.llm));applyView(r.view);if(r.ended){finish(r)}else if(r.reply)speak(r.reply,r.tts_lang);setBusy(false);if(!S.ended)$('txt').focus()}
+  catch(e){typing(false);setBusy(false);toast('Network error - please try again.')}}
+$('send').onclick=()=>send($('txt').value);$('txt').onkeydown=e=>{if(e.key==='Enter')send($('txt').value)};
+$('start').onclick=startCall;
+function endCall(silent){if(S.ended)return;S.ended=true;S.demoStop=true;stopSpeech();stopListening();typing(false);if(!silent)sysmsg('Call ended by you');setBusy(false);renderSugg()}
+$('end').onclick=()=>endCall(false);
+
+const STATUS_CHIP={CONFIRMED:['ok','ORDER CONFIRMED'],CALLBACK:['warn','CALLBACK SCHEDULED'],ESCALATED:['warn','ESCALATED TO HUMAN'],DECLINED:['','DECLINED'],DNC:['bad','DO-NOT-CALL SET'],WRONG_PERSON:['warn','WRONG PERSON'],NOT_CONFIRMED:['warn','NOT CONFIRMED']};
+function finish(r){S.ended=true;S.record=r.record;stopListening();const rec=r.record||{},o=rec.order,sm=rec.summary,[cls,lab]=STATUS_CHIP[r.status]||['',r.status];
+  const dm=o?`<div class="facts" style="margin-top:10px"><div class="fact"><small>Order ID</small><b style="font-size:12px">${esc(o.order_id)}</b></div><div class="fact"><small>Distributor system</small><b style="font-size:13px">${esc(o.dms_status||'')}${o.dms_ref?' &middot; '+esc(o.dms_ref):''}</b></div></div>${o.needs_human_review?'<div class="warnbox" style="margin-top:10px">Flagged for human review (large order).</div>':''}`:'';
+  const note=sm?`<div class="note"><b>Note for the sales rep</b> <span class="chip ${sm.sentiment==='negative'?'bad':sm.sentiment==='positive'?'ok':''}">${esc(sm.sentiment)}</span> <span class="chip">${esc(sm.intent)}</span><div style="margin-top:6px">${esc(sm.summary)}</div>${sm.follow_up?`<div style="margin-top:6px"><b>Follow-up:</b> ${esc(sm.follow_up)}</div>`:''}${(sm.risks||[]).length?`<div class="chips">${sm.risks.map(x=>`<span class="chip warn">${esc(x.replace(/_/g,' '))}</span>`).join('')}</div>`:''}<small>Written by ${sm.source==='llm'?'the LLM':'rules (no LLM)'} from the transcript and call facts.</small></div>`:'';
+  const o2=$('outcome');o2.hidden=false;o2.innerHTML=`<h3>Outcome <span class="chip ${cls}">${esc(lab)}</span></h3>${o?`<b style="font-size:24px;letter-spacing:-.02em">${inr(o.order_value_inr)}</b> <span class="muted">${o.lines.length} line${o.lines.length>1?'s':''}</span>`:''}${dm}${note}
+   <div class="tools" style="margin-top:12px">${o?`<button class="btn sm" id="dlo">${ic('down')}Order JSON</button>`:''}<button class="btn sm" id="dlt">${ic('down')}Transcript</button><button class="btn sm primary" id="again">${ic('phone')}New call</button></div>`;
+  if(o)$('dlo').onclick=()=>download(o.order_id+'.json',JSON.stringify(o,null,2),'application/json');
+  $('dlt').onclick=()=>download('call-'+(S.call||'transcript')+'.txt',S.transcript.map(x=>`[${x.t}] ${x.who}: ${x.text}`).join('\n'),'text/plain');$('again').onclick=startCall;
+  if(r.reply)speak(r.reply,r.tts_lang);o2.scrollIntoView({behavior:'smooth',block:'nearest'});renderSugg()}
+function download(name,txt,type){const a=el('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+/* ---------- voice: speech out ---------- */
+let muted=store.get('muted','0')==='1';function paintMute(){$('mute').innerHTML=ic(muted?'mute':'vol')}paintMute();$('mute').onclick=()=>{muted=!muted;store.set('muted',muted?'1':'0');paintMute();if(muted)stopSpeech()};
+let voices=[];function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[];const s=$('voicesel'),cur=s.value;s.innerHTML='<option value="">Automatic</option>'+voices.map((v,i)=>`<option value="${i}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');s.value=cur}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function stopSpeech(){if(window.speechSynthesis)speechSynthesis.cancel();S.speaking=false}
+function speak(text,lang){
+  const done=()=>{S.speaking=false;if($('hands').checked&&!S.ended&&!S.demoRun)setTimeout(startListening,250)};
+  if(muted||!window.speechSynthesis){done();return}
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang||'hi-IN';u.rate=Number($('rate').value)||1;
+  const pick=$('voicesel').value;const v=pick!==''?voices[pick]:(voices.find(x=>x.lang.replace('_','-')===u.lang)||voices.find(x=>x.lang.startsWith(u.lang.slice(0,2))));if(v)u.voice=v;
+  u.onend=done;u.onerror=done;S.speaking=true;speechSynthesis.speak(u)}
+
+/* ---------- voice: speech in ---------- */
+const STT_LANGS=[['hi-IN','Hindi / Hinglish'],['en-IN','English (India)'],['ta-IN','Tamil'],['te-IN','Telugu'],['gu-IN','Gujarati'],['mr-IN','Marathi'],['kn-IN','Kannada'],['ml-IN','Malayalam'],['bn-IN','Bengali'],['or-IN','Odia'],['as-IN','Assamese']];
+function fillStt(code){const s=$('sttlang');s.innerHTML=STT_LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');s.value=code}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function stopListening(){S.recog++;if(S.rec){try{S.rec.abort()}catch(e){}}S.rec=null;S.listening=false;$('mic').classList.remove('live');$('caption').textContent=''}
+function startListening(){
+  if(S.ended||S.busy||S.listening)return;if(!SR){toast('Speech recognition is not supported in this browser. Use Chrome or Edge, or type / tap a suggestion.');return}
+  stopSpeech();const id=++S.recog,r=new SR();S.rec=r;r.lang=$('sttlang').value||'hi-IN';r.interimResults=true;r.maxAlternatives=1;let finalText='',conf=1;
+  r.onstart=()=>{S.listening=true;$('mic').classList.add('live');$('caption').textContent='Listening ('+r.lang+')...'};
+  r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const a=e.results[i];if(a.isFinal){finalText+=a[0].transcript;conf=a[0].confidence||1}else interim+=a[0].transcript}$('caption').textContent=(finalText+interim).trim()||'Listening...'};
+  r.onerror=e=>{if(id!==S.recog)return;const m={'not-allowed':'Microphone blocked. Allow it in the address bar, or type instead.','service-not-allowed':'Microphone blocked. Allow it in the address bar, or type instead.','no-speech':'','audio-capture':'No microphone found.','network':'Speech service unreachable. Type or tap a suggestion.'}[e.error];if(m)toast(m,4500)};
+  r.onend=()=>{if(id!==S.recog)return;S.listening=false;$('mic').classList.remove('live');const t=finalText.trim();$('caption').textContent='';
+    if(t)send(t,{conf});else if($('hands').checked&&!S.ended&&!S.busy&&!S.speaking){S.silent=(S.silent||0)+1;if(S.silent<3)setTimeout(startListening,400);else{S.silent=0;$('hands').checked=false;toast('No speech heard - hands-free paused.')}}};
+  try{r.start()}catch(e){S.listening=false}}
+$('mic').onclick=()=>S.listening?stopListening():startListening();
+$('hands').onchange=()=>{if($('hands').checked&&!S.ended&&!S.speaking)startListening();if(!$('hands').checked)stopListening()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){stopListening();stopSpeech()}});
+
+/* ---------- auto-demo ---------- */
+$('play').onclick=async()=>{
+  if(S.demoRun){S.demoStop=true;return}
+  const d=S.demos[$('demos').value];if(!d)return;S.demoRun=true;S.demoStop=false;$('play').innerHTML=ic('stop')+'Stop';$('play').disabled=false;$('hands').checked=false;
+  try{await startCall();if(S.ended&&!d.lines.length){return}
+    for(const line of d.lines){if(S.demoStop||S.ended)break;await sleep(1100);if(S.demoStop||S.ended)break;await waitIdle();await send(line)}}
+  finally{S.demoRun=false;$('play').innerHTML=ic('play')+'Play';setBusy(S.busy)}};
+async function waitIdle(){while(S.busy||S.speaking)await sleep(150)}
+$('play').innerHTML=ic('play')+'Play';
+
+fillStt('hi-IN');renderStepper('INIT');renderSugg();setBusy(false);
+loadRetailers().catch(()=>{$('profile').innerHTML='<p class="muted">Could not reach the server. The free instance sleeps when idle - reload in about 30 seconds.</p>'});
 </script></body></html>

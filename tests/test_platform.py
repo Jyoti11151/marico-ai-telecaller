@@ -69,4 +69,14 @@ check("LLM failure (no key) degrades gracefully to rules", llm.normalize("kuch b
 # 6 dashboard
 c, d = call("/api/dashboard"); check("dashboard payload has KPIs, model, call list", c == 200 and d["kpis"]["orders"] >= 3 and d["calllist"] and "funnel" in d["model"], list(d))
 c, h = call("/dashboard"); check("dashboard page served", c == 200 and "Business Dashboard" in h)
+# 7 UI backend: static assets, retailer profile, demos, live view
+c, css = call("/static/app.css"); check("static css served", c == 200 and "--brand" in css)
+c, _ = call("/static/../server.py"); check("static route blocks path traversal", c == 404, c)
+c, pr = call("/api/retailers/" + rid); check("retailer profile has plan + stt lang", c == 200 and pr["plan"] and pr["stt_lang"].endswith("-IN"), pr if c != 200 else "")
+c, _ = call("/api/retailers/NOPE"); check("unknown retailer is 404", c == 404, c)
+c, dm = call("/api/demos?retailer_id=" + rid); check("demo scripts offered", c == 200 and len(dm) >= 6 and all(d["lines"] for d in dm), dm if c != 200 else "")
+c, dn = call("/api/demos?retailer_id=R001"); check("DNC retailer gets single demo", c == 200 and len(dn) == 1, dn)
+c, st = call("/api/start", {"retailer_id": rid}); c, tr = call("/api/turn", {"call_id": st["call_id"], "text": "\u0939\u093e\u0902 \u091c\u0940 \u092c\u093e\u0924 \u0915\u0930 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902"})
+check("Devanagari reply understood, view returned", "awaaz clear" not in tr["reply"] and tr["view"]["state"] != "GREETING" and "lines" in tr["view"], tr["reply"])
+c, h = call("/"); check("home page served", c == 200 and "Start call" in h)
 p = sum(ok for _, ok in res); print(f"\n{p}/{len(res)} platform tests passed"); sys.exit(0 if p == len(res) else 1)
